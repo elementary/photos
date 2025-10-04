@@ -15,10 +15,10 @@ You'll need the following dependencies:
 Run `flatpak-builder` to configure the build environment, download dependencies, build, and install
 
 ```bash
-    flatpak-builder build io.elementary.videos.yml --user --install --force-clean --install-deps-from=appcenter
+    flatpak-builder build io.elementary.photos.json --user --install --force-clean --install-deps-from=appcenter
 ```
 
 Then execute with
 
 ```bash
-    flatpak run io.elementary.videos
+    flatpak run io.elementary.photos
