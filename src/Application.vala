@@ -1,17 +1,17 @@
 /*
  * SPDX-License-Identifier: LGPL-3.0-or-later
- * SPDX-FileCopyrightText: 2024 elementary, Inc. (https://elementary.io)
+ * SPDX-FileCopyrightText: 2026 elementary, Inc. (https://elementary.io)
  */
 
 public class Photos.Application : Gtk.Application {
     public const string ACTION_PREFIX = "app.";
-    public const string ACTION_REJECT = "action-reject";
     public const string ACTION_SET_WALLPAPER = "action-set-wallpaper";
+    public const string ACTION_SEND_EMAIL = "action-send-email";
     public const string ACTION_QUIT = "action-quit";
 
     private const ActionEntry[] ACTION_ENTRIES = {
-        { ACTION_REJECT, action_reject },
         { ACTION_SET_WALLPAPER, action_set_wallpaper, "s" },
+        { ACTION_SEND_EMAIL, action_send_email, "as" },
         { ACTION_QUIT, quit }
     };
 
@@ -36,8 +36,8 @@ public class Photos.Application : Gtk.Application {
 
         add_action_entries (ACTION_ENTRIES, this);
 
-        ((SimpleAction) lookup_action (ACTION_REJECT)).set_enabled (false);
         ((SimpleAction) lookup_action (ACTION_SET_WALLPAPER)).set_enabled (false);
+        ((SimpleAction) lookup_action (ACTION_SEND_EMAIL)).set_enabled (false);
 
         set_accels_for_action("app.action-quit", {"<Control>q"});
 
@@ -95,12 +95,12 @@ public class Photos.Application : Gtk.Application {
         settings.bind ("window-maximized", main_window, "maximized", SettingsBindFlags.SET);
     }
 
-    private void action_reject () {
-        // Something to mark the current as rejected
-    }
-
     private void action_set_wallpaper () {
         // Use Portal to set user wallpaper
+    }
+
+    private void action_send_email () {
+        // Use Portal to send by email
     }
 
     public static int main (string[] args) {
