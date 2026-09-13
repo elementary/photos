@@ -1,6 +1,7 @@
 sources = [
     'Application.vala',
-    'MainWindow.vala'
+    'MainWindow.vala',
+    'Views/GridPane.vala'
 ]
 
 executable(
