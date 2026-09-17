@@ -76,11 +76,3 @@ public class Photos.MainWindow : Gtk.ApplicationWindow {
         }
     }
 }
-
-public class Photos.PhotoObject : Object {
-    public string path { get; private set; }
-
-    public PhotoObject (string path) {
-        this.path = path;
-    }
-}

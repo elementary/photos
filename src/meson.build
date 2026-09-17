@@ -1,6 +1,7 @@
 sources = [
     'Application.vala',
     'MainWindow.vala',
+    'PhotoObject.vala',
     'Views/GridPane.vala'
 ]
 

@@ -26,7 +26,6 @@ public class Photos.GridPane : Gtk.Box {
 
         var grid_scrolled = new Gtk.ScrolledWindow () {
             child = photo_grid,
-            hscrollbar_policy = NEVER,
             propagate_natural_height = true
         };
 
