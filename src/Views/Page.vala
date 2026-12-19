@@ -139,7 +139,7 @@ public abstract class Page : Gtk.ScrolledWindow {
             }
         }
 
-        string[] source_uris = new string[sources.size];
+        string[] source_uris = {};
         int64 total_bytes = 0;
         for (int i = 0; i < sources.size; i++) {
             var source = sources.get (i);
@@ -152,7 +152,7 @@ public abstract class Page : Gtk.ScrolledWindow {
                         var file_info = file.query_info ("standard::size", FileQueryInfoFlags.NONE);
                         total_bytes += file_info.get_size ();
 
-                        source_uris[i] = path;
+                        source_uris += path;
                     } catch (Error e) {
                         warning ("Failed to query file info at '%s': %s", path, e.message);
                     }
