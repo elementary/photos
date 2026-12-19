@@ -123,12 +123,12 @@ public abstract class Page : Gtk.ScrolledWindow {
                 var file = ((Photo) source).get_file ();
                 if (file != null) {
                     wallpaper_menuitem.action_target = new Variant.string (file.get_uri ());
-                    wallpaper_menuitem.set_sensitive (true);
+                    wallpaper_menuitem.sensitive = true;
                 }
             }
         } else {
             wallpaper_menuitem.action_target = new Variant.string ("");
-            wallpaper_menuitem.set_sensitive (false);
+            wallpaper_menuitem.sensitive = false;
         }
 
         string[] source_uris = new string[sources.size];
@@ -148,10 +148,10 @@ public abstract class Page : Gtk.ScrolledWindow {
 
         if (source_uris.length > 0 && total_size < MAX_EMAIL_ATTACH_SIZE) {
             email_menuitem.action_target = new Variant.strv (source_uris);
-            email_menuitem.set_sensitive (true);
+            email_menuitem.sensitive = true;
         } else {
             email_menuitem.action_target = new Variant.strv ({""});
-            email_menuitem.set_sensitive (false);
+            email_menuitem.sensitive = false;
         }
 
         if (menu.get_children ().index (wallpaper_menuitem) == -1) {
