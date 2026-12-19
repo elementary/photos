@@ -239,7 +239,7 @@ public abstract class CollectionPage : MediaPage {
         }
 
         populate_contractor_menu (contractor_submenu);
-        populate_portal_menu_items (contractor_submenu);
+        populate_portal_menu_items ();
         return item_context_menu;
     }
 

@@ -151,7 +151,7 @@ public abstract class Page : Gtk.ScrolledWindow {
         menu.show_all ();
     }
 
-    protected void populate_portal_menu_items (Gtk.Menu menu) {
+    protected void populate_portal_menu_items () {
         wallpaper_menuitem.action_target = new Variant.string ("");
         wallpaper_menuitem.sensitive = false;
 

@@ -183,7 +183,7 @@ public class DirectPhotoPage : EditingHostPage {
         }
 
         populate_contractor_menu (contractor_menu);
-        populate_portal_menu_items (contractor_menu);
+        populate_portal_menu_items ();
         popup_context_menu (context_menu, event);
 
         return true;
