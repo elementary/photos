@@ -117,6 +117,8 @@ public abstract class Page : Gtk.ScrolledWindow {
     protected void populate_portal_menu_items (Gtk.Menu menu) {
         var sources = get_view ().get_selected_sources_of_type (typeof (Photo));
 
+        wallpaper_menuitem.action_target = new Variant.string ("");
+        wallpaper_menuitem.sensitive = false;
         if (sources.size == 1) {
             var source = sources.get (0);
             if (source != null) {
@@ -126,9 +128,6 @@ public abstract class Page : Gtk.ScrolledWindow {
                     wallpaper_menuitem.sensitive = true;
                 }
             }
-        } else {
-            wallpaper_menuitem.action_target = new Variant.string ("");
-            wallpaper_menuitem.sensitive = false;
         }
 
         string[] source_uris = new string[sources.size];
