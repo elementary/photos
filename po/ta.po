@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shotwell-0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-04 22:08+0000\n"
+"POT-Creation-Date: 2026-12-19 18:28+0000\n"
 "PO-Revision-Date: 2018-06-04 01:40+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Tamil <https://weblate.elementary.io/projects/photos/photos/"
@@ -49,7 +49,7 @@ msgstr "%s தற்காலிக கோப்பகத்தை உருவ�
 msgid "Unable to create data subdirectory %s: %s"
 msgstr "%s தரவு துணைக்கோப்பகத்தை உருவாக்க முடியவில்லை: %s"
 
-#: src/AppWindow.vala:164
+#: src/AppWindow.vala:166
 #, fuzzy, c-format
 msgid ""
 "A fatal error occurred when accessing Photos' library. Photos cannot "
@@ -61,13 +61,19 @@ msgstr ""
 "\n"
 "%s"
 
-#: src/AppWindow.vala:333
+#: src/AppWindow.vala:335
 msgid "Undo"
 msgstr "செயல்தவிர்"
 
-#: src/AppWindow.vala:334
+#: src/AppWindow.vala:336
 msgid "Redo"
 msgstr "மீண்டும் செய்"
+
+#: src/AppWindow.vala:371
+#, fuzzy
+#| msgid "Flag selected photos"
+msgid "Could not send selected photos"
+msgstr "தேர்ந்தெடுத்த புகைப்படங்களைக் கொடியிடு"
 
 #: src/BatchImport.vala:39
 msgid "Success"
@@ -363,7 +369,7 @@ msgstr "அனைத்தையும் இடமாற் (_A)"
 #: src/Dialogs/ExportDialog.vala:134 src/Dialogs/ProgressDialog.vala:60
 #: src/Dialogs/TextEntryDialog.vala:74 src/editing_tools/AdjustTool.vala:130
 #: src/editing_tools/CropTool.vala:103
-#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:352
+#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:344
 msgid "_Cancel"
 msgstr "_விடு"
 
@@ -1209,8 +1215,8 @@ msgstr "டெவலப்பரை மாற்று (_S)"
 msgid "Export Video"
 msgstr "வீடியோவை ஏற்றுமதி செய்"
 
-#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:564
-#: src/Views/LibraryPhotoPage.vala:724
+#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:555
+#: src/Views/LibraryPhotoPage.vala:717
 #, fuzzy
 msgid "Export Photo"
 msgid_plural "Export Photos"
@@ -1218,7 +1224,7 @@ msgstr[0] "புகைப்படங்களை ஏற்றுமதி ச�
 msgstr[1] "புகைப்படங்களை ஏற்றுமதி செய்"
 
 #: src/Dialogs/Dialogs.vala:101 src/Dialogs/Dialogs.vala:616
-#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:339
+#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:331
 msgid "_Save"
 msgstr "சேமி (_S)"
 
@@ -1709,11 +1715,11 @@ msgstr "புகைப்படங்களை நகலெடு (_p)"
 msgid "_Import in Place"
 msgstr "இங்கு இறக்குமதி செய் (_I)"
 
-#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:638
 msgid "Remove From Library"
 msgstr "தரவகத்திலிருந்து நீக்கு"
 
-#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:638
 #, fuzzy
 msgid "Removing Photo From Library"
 msgid_plural "Removing Photos From Library"
@@ -1812,7 +1818,7 @@ msgid "Add"
 msgstr "சேர்க்க"
 
 #. Add close button.
-#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:444
+#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:436
 msgid "Save"
 msgstr "சேமி"
 
@@ -1841,7 +1847,7 @@ msgid "Add rule"
 msgstr ""
 
 #: src/Dialogs/SavedSearchDialog.vala:131 src/library/LibraryWindow.vala:665
-#: src/Views/DirectPhotoPage.vala:445
+#: src/Views/DirectPhotoPage.vala:437
 msgid "Cancel"
 msgstr "களை"
 
@@ -2409,8 +2415,8 @@ msgstr "குறிச்சொற்கள்"
 msgid "Photos cannot be exported to this directory."
 msgstr "இந்தக் கோப்பகத்திற்கு புகைப்படங்களை ஏற்றுமதி செய்ய முடியாது."
 
-#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:869
-#: src/Views/CollectionPage.vala:870 src/Views/PhotosPage.vala:67
+#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:860
+#: src/Views/CollectionPage.vala:861 src/Views/PhotosPage.vala:67
 #: src/Views/RawsPage.vala:64
 msgid "No photos/videos"
 msgstr "புகைப்படங்கள்/வீடியோக்கள் இல்லை"
@@ -2433,44 +2439,39 @@ msgstr "உருவக்குநர் (_D)"
 msgid "Show in Files"
 msgstr "தலைப்பைக் காண்பி (_i)"
 
-#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:171
+#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:167
 #: src/Views/LibraryPhotoPage.vala:565
 msgid "Other Actions"
 msgstr ""
 
-#: src/Views/CollectionPage.vala:219 src/Views/DirectPhotoPage.vala:167
-#: src/Views/LibraryPhotoPage.vala:574
-msgid "Set as Wallpaper"
-msgstr ""
-
-#: src/Views/CollectionPage.vala:562
+#: src/Views/CollectionPage.vala:553
 #, fuzzy
 msgid "Export Photo/Video"
 msgid_plural "Export Photos/Videos"
 msgstr[0] "புகைப்படங்களை/ஒளிதோற்றங்களை ஏற்றுமதி செய்"
 msgstr[1] "புகைப்படங்களை/ஒளிதோற்றங்களை ஏற்றுமதி செய்"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Rotating"
 msgstr "சுழற்றல் செய்கை"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Undoing Rotate"
 msgstr "செய்த சுழற்றை தவிர்"
 
-#: src/Views/CollectionPage.vala:677
+#: src/Views/CollectionPage.vala:668
 msgid "Flipping Horizontally"
 msgstr "கிடை சுழற்றல் செய்கை"
 
-#: src/Views/CollectionPage.vala:678
+#: src/Views/CollectionPage.vala:669
 msgid "Undoing Flip Horizontally"
 msgstr "செய்த கிடை சுழற்றை தவிர்"
 
-#: src/Views/CollectionPage.vala:687
+#: src/Views/CollectionPage.vala:678
 msgid "Flipping Vertically"
 msgstr "செங்குத்து சுழற்றல் செய்கை"
 
-#: src/Views/CollectionPage.vala:688
+#: src/Views/CollectionPage.vala:679
 msgid "Undoing Flip Vertically"
 msgstr "செய்த செங்குத்து சுழற்றை தவிர்"
 
@@ -2493,25 +2494,25 @@ msgstr ""
 "%s \n"
 "%s இன் கோப்பு வடிவத்தை ஆதரிக்காது."
 
-#: src/Views/DirectPhotoPage.vala:339
+#: src/Views/DirectPhotoPage.vala:331
 msgid "_Save a Copy"
 msgstr "ஒரு நகலைச் சேமி (_S)"
 
-#: src/Views/DirectPhotoPage.vala:342
+#: src/Views/DirectPhotoPage.vala:334
 #, c-format
 msgid "Lose changes to %s?"
 msgstr "%s இல் செய்த மாற்றங்களை கைவிடவா?"
 
-#: src/Views/DirectPhotoPage.vala:349
+#: src/Views/DirectPhotoPage.vala:341
 msgid "Close _without Saving"
 msgstr "சேமிக்காமல் மூடு (_w)"
 
-#: src/Views/DirectPhotoPage.vala:389
+#: src/Views/DirectPhotoPage.vala:381
 #, c-format
 msgid "Error while saving to %s: %s"
 msgstr "%s இல் சேமிக்கும் போது ஒரு பிழை: %s"
 
-#: src/Views/DirectPhotoPage.vala:419 src/Views/DirectPhotoPage.vala:441
+#: src/Views/DirectPhotoPage.vala:411 src/Views/DirectPhotoPage.vala:433
 msgid "Save As"
 msgstr "இப்படி சேமி"
 
@@ -2801,7 +2802,7 @@ msgstr "%s ஐ இறக்குமதி செய்தது"
 msgid "Last Import"
 msgstr "கடைசி இறக்குமதி"
 
-#: src/Views/LibraryPhotoPage.vala:744
+#: src/Views/LibraryPhotoPage.vala:737
 #, c-format
 msgid "Unable to export %s: %s"
 msgstr "%s ஐ ஏற்றுமதி செய்ய முடியவில்லை: %s"
@@ -2866,6 +2867,14 @@ msgid ""
 msgstr ""
 "ஷாட்வெல்லால் தேர்ந்தெடுத்த வீடியோக்களை இயக்க முடியவில்லை:\n"
 "%s"
+
+#: src/Views/Page.vala:100
+msgid "Set as Wallpaper"
+msgstr ""
+
+#: src/Views/Page.vala:105
+msgid "Send via Email"
+msgstr ""
 
 #: src/Views/PhotosPage.vala:64 src/Views/RawsPage.vala:63
 msgid "Add Some Photos"

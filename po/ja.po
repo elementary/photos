@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shotwell-0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-04 22:08+0000\n"
+"POT-Creation-Date: 2026-12-19 18:28+0000\n"
 "PO-Revision-Date: 2026-10-12 08:03+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://l10n.elementaryos.org/projects/photos/"
@@ -59,7 +59,7 @@ msgstr "一時ディレクトリ %s を作成できません: %s"
 msgid "Unable to create data subdirectory %s: %s"
 msgstr "データサブディレクトリ %s を作成できません: %s"
 
-#: src/AppWindow.vala:164
+#: src/AppWindow.vala:166
 #, c-format
 msgid ""
 "A fatal error occurred when accessing Photos' library. Photos cannot "
@@ -72,13 +72,19 @@ msgstr ""
 "\n"
 "%s"
 
-#: src/AppWindow.vala:333
+#: src/AppWindow.vala:335
 msgid "Undo"
 msgstr "元に戻す"
 
-#: src/AppWindow.vala:334
+#: src/AppWindow.vala:336
 msgid "Redo"
 msgstr "やり直す"
+
+#: src/AppWindow.vala:371
+#, fuzzy
+#| msgid "Flag selected photos"
+msgid "Could not send selected photos"
+msgstr "選択された写真にフラグを付ける"
 
 #: src/BatchImport.vala:39
 msgid "Success"
@@ -367,7 +373,7 @@ msgstr "すべて置換(_A)"
 #: src/Dialogs/ExportDialog.vala:134 src/Dialogs/ProgressDialog.vala:60
 #: src/Dialogs/TextEntryDialog.vala:74 src/editing_tools/AdjustTool.vala:130
 #: src/editing_tools/CropTool.vala:103
-#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:352
+#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:344
 msgid "_Cancel"
 msgstr "キャンセル(_C)"
 
@@ -1174,14 +1180,14 @@ msgstr "現像を変更(_S)"
 msgid "Export Video"
 msgstr "動画をエクスポート"
 
-#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:564
-#: src/Views/LibraryPhotoPage.vala:724
+#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:555
+#: src/Views/LibraryPhotoPage.vala:717
 msgid "Export Photo"
 msgid_plural "Export Photos"
 msgstr[0] "写真をエクスポート"
 
 #: src/Dialogs/Dialogs.vala:101 src/Dialogs/Dialogs.vala:616
-#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:339
+#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:331
 msgid "_Save"
 msgstr "保存(_S)"
 
@@ -1621,11 +1627,11 @@ msgstr "写真をコピー(_P)"
 msgid "_Import in Place"
 msgstr "元の場所でインポート(_I)"
 
-#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:638
 msgid "Remove From Library"
 msgstr "ライブラリから削除"
 
-#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:638
 msgid "Removing Photo From Library"
 msgid_plural "Removing Photos From Library"
 msgstr[0] "ライブラリから写真を削除しています"
@@ -1719,7 +1725,7 @@ msgid "Add"
 msgstr "追加"
 
 #. Add close button.
-#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:444
+#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:436
 msgid "Save"
 msgstr "保存"
 
@@ -1748,7 +1754,7 @@ msgid "Add rule"
 msgstr "ルールを追加"
 
 #: src/Dialogs/SavedSearchDialog.vala:131 src/library/LibraryWindow.vala:665
-#: src/Views/DirectPhotoPage.vala:445
+#: src/Views/DirectPhotoPage.vala:437
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -2312,8 +2318,8 @@ msgstr "タグ"
 msgid "Photos cannot be exported to this directory."
 msgstr "写真をこのディレクトリにエクスポートできません。"
 
-#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:869
-#: src/Views/CollectionPage.vala:870 src/Views/PhotosPage.vala:67
+#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:860
+#: src/Views/CollectionPage.vala:861 src/Views/PhotosPage.vala:67
 #: src/Views/RawsPage.vala:64
 msgid "No photos/videos"
 msgstr "写真や動画がありません"
@@ -2335,42 +2341,37 @@ msgstr "現像(_D)"
 msgid "Show in Files"
 msgstr "“ファイル”で表示"
 
-#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:171
+#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:167
 #: src/Views/LibraryPhotoPage.vala:565
 msgid "Other Actions"
 msgstr "他の操作"
 
-#: src/Views/CollectionPage.vala:219 src/Views/DirectPhotoPage.vala:167
-#: src/Views/LibraryPhotoPage.vala:574
-msgid "Set as Wallpaper"
-msgstr "壁紙として設定"
-
-#: src/Views/CollectionPage.vala:562
+#: src/Views/CollectionPage.vala:553
 msgid "Export Photo/Video"
 msgid_plural "Export Photos/Videos"
 msgstr[0] "写真や動画をエクスポート"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Rotating"
 msgstr "回転"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Undoing Rotate"
 msgstr "回転を元に戻す"
 
-#: src/Views/CollectionPage.vala:677
+#: src/Views/CollectionPage.vala:668
 msgid "Flipping Horizontally"
 msgstr "左右反転"
 
-#: src/Views/CollectionPage.vala:678
+#: src/Views/CollectionPage.vala:669
 msgid "Undoing Flip Horizontally"
 msgstr "左右反転を元に戻す"
 
-#: src/Views/CollectionPage.vala:687
+#: src/Views/CollectionPage.vala:678
 msgid "Flipping Vertically"
 msgstr "上下反転"
 
-#: src/Views/CollectionPage.vala:688
+#: src/Views/CollectionPage.vala:679
 msgid "Undoing Flip Vertically"
 msgstr "上下反転を元に戻す"
 
@@ -2391,25 +2392,25 @@ msgid ""
 "%s."
 msgstr "%s は %s のファイル形式に対応していません。"
 
-#: src/Views/DirectPhotoPage.vala:339
+#: src/Views/DirectPhotoPage.vala:331
 msgid "_Save a Copy"
 msgstr "コピーを保存(_S)"
 
-#: src/Views/DirectPhotoPage.vala:342
+#: src/Views/DirectPhotoPage.vala:334
 #, c-format
 msgid "Lose changes to %s?"
 msgstr "%s への変更を破棄しますか?"
 
-#: src/Views/DirectPhotoPage.vala:349
+#: src/Views/DirectPhotoPage.vala:341
 msgid "Close _without Saving"
 msgstr "保存せずに閉じる(_W)"
 
-#: src/Views/DirectPhotoPage.vala:389
+#: src/Views/DirectPhotoPage.vala:381
 #, c-format
 msgid "Error while saving to %s: %s"
 msgstr "%s への保存中にエラーが発生しました: %s"
 
-#: src/Views/DirectPhotoPage.vala:419 src/Views/DirectPhotoPage.vala:441
+#: src/Views/DirectPhotoPage.vala:411 src/Views/DirectPhotoPage.vala:433
 msgid "Save As"
 msgstr "名前を付けて保存"
 
@@ -2679,7 +2680,7 @@ msgstr "%s をインポートしました"
 msgid "Last Import"
 msgstr "最後にインポートされたもの"
 
-#: src/Views/LibraryPhotoPage.vala:744
+#: src/Views/LibraryPhotoPage.vala:737
 #, c-format
 msgid "Unable to export %s: %s"
 msgstr "%s をエクスポートできません: %s"
@@ -2741,6 +2742,14 @@ msgid ""
 msgstr ""
 "“フォト”は選択された動画を再生できませんでした:\n"
 "%s"
+
+#: src/Views/Page.vala:100
+msgid "Set as Wallpaper"
+msgstr "壁紙として設定"
+
+#: src/Views/Page.vala:105
+msgid "Send via Email"
+msgstr ""
 
 #: src/Views/PhotosPage.vala:64 src/Views/RawsPage.vala:63
 msgid "Add Some Photos"

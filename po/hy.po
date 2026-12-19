@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-04 22:08+0000\n"
+"POT-Creation-Date: 2026-12-19 18:28+0000\n"
 "PO-Revision-Date: 2026-12-03 20:04+0000\n"
 "Last-Translator: Davit Yedigaryan <davit.yedigaryan.1993@gmail.com>\n"
 "Language-Team: Armenian <https://l10n.elementaryos.org/projects/photos/"
@@ -40,7 +40,7 @@ msgstr "Չհաջողվեց ստեղծել ժամանակավոր %s պանակը
 msgid "Unable to create data subdirectory %s: %s"
 msgstr "Չհաջողվեց ստեղծել տվյալների %s ենթապանակը՝ %s"
 
-#: src/AppWindow.vala:164
+#: src/AppWindow.vala:166
 #, c-format
 msgid ""
 "A fatal error occurred when accessing Photos' library. Photos cannot "
@@ -53,13 +53,19 @@ msgstr ""
 "\n"
 "%s"
 
-#: src/AppWindow.vala:333
+#: src/AppWindow.vala:335
 msgid "Undo"
 msgstr "Հետարկել"
 
-#: src/AppWindow.vala:334
+#: src/AppWindow.vala:336
 msgid "Redo"
 msgstr "Կրկնել"
+
+#: src/AppWindow.vala:371
+#, fuzzy
+#| msgid "Flag selected photos"
+msgid "Could not send selected photos"
+msgstr "Դրոշակել ընտրված լուսանկարները"
 
 #: src/BatchImport.vala:39
 msgid "Success"
@@ -229,7 +235,8 @@ msgstr "Ժամի ճշգրտման սխալ"
 msgid "Time adjustments could not be undone on the following photo file."
 msgid_plural ""
 "Time adjustments could not be undone on the following photo files."
-msgstr[0] "Չհաջողվեց հետարկել ժամի ճշգրտումները հետևյալ լուսանկարների ֆայլերում։"
+msgstr[0] ""
+"Չհաջողվեց հետարկել ժամի ճշգրտումները հետևյալ լուսանկարների ֆայլերում։"
 
 #: src/Commands.vala:1580 src/Commands.vala:1603
 msgid "Create Tag"
@@ -348,7 +355,7 @@ msgstr "Փոխարինել _բոլորը"
 #: src/Dialogs/ExportDialog.vala:134 src/Dialogs/ProgressDialog.vala:60
 #: src/Dialogs/TextEntryDialog.vala:74 src/editing_tools/AdjustTool.vala:130
 #: src/editing_tools/CropTool.vala:103
-#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:352
+#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:344
 msgid "_Cancel"
 msgstr "_Չեղարկել"
 
@@ -374,8 +381,8 @@ msgid ""
 "It appears it was created by Photos %s (schema %d). This version is %s "
 "(schema %d). Please use the latest version of Photos."
 msgstr ""
-"Կարծես այն ստեղծվել է Photos %s-ով (սխեմա %d)։ Այս տարբերակը %s է (սխեմա %d)"
-"։ Օգտագործեք Photos-ի վերջին տարբերակը։"
+"Կարծես այն ստեղծվել է Photos %s-ով (սխեմա %d)։ Այս տարբերակը %s է (սխեմա "
+"%d)։ Օգտագործեք Photos-ի վերջին տարբերակը։"
 
 #: src/main.vala:67
 #, c-format
@@ -398,8 +405,8 @@ msgid ""
 "(schema %d). Please clear your library by deleting %s and re-import your "
 "photos."
 msgstr ""
-"Կարծես այն ստեղծվել է Photos %s-ով (սխեմա %d)։ Այս տարբերակը %s է (սխեմա %d)"
-"։ Մաքրեք Ձեր գրադարանը՝ ջնջելով %s-ը, և նորից ներմուծեք Ձեր լուսանկարները։"
+"Կարծես այն ստեղծվել է Photos %s-ով (սխեմա %d)։ Այս տարբերակը %s է (սխեմա "
+"%d)։ Մաքրեք Ձեր գրադարանը՝ ջնջելով %s-ը, և նորից ներմուծեք Ձեր լուսանկարները։"
 
 #: src/main.vala:75
 msgid "Unknown Error Attempting To Verify Photos' Database"
@@ -1157,14 +1164,14 @@ msgstr "_Փոխել մշակիչը"
 msgid "Export Video"
 msgstr "Արտահանել տեսանյութը"
 
-#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:564
-#: src/Views/LibraryPhotoPage.vala:724
+#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:555
+#: src/Views/LibraryPhotoPage.vala:717
 msgid "Export Photo"
 msgid_plural "Export Photos"
 msgstr[0] "Արտահանել լուսանկարները"
 
 #: src/Dialogs/Dialogs.vala:101 src/Dialogs/Dialogs.vala:616
-#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:339
+#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:331
 msgid "_Save"
 msgstr "_Պահպանել"
 
@@ -1414,7 +1421,8 @@ msgstr[0] "Տեսախցիկի սխալի պատճառով չհաջողվեց ն�
 #, c-format
 msgid "1 photo/video failed to import due to a camera error:\n"
 msgid_plural "%d photos/videos failed to import due to a camera error:\n"
-msgstr[0] "Տեսախցիկի սխալի պատճառով չհաջողվեց ներմուծել %d լուսանկար/տեսանյութ՝\n"
+msgstr[0] ""
+"Տեսախցիկի սխալի պատճառով չհաջողվեց ներմուծել %d լուսանկար/տեսանյութ՝\n"
 
 #: src/Dialogs/Dialogs.vala:440
 #, c-format
@@ -1438,7 +1446,8 @@ msgstr[0] "%d տեսանյութ չհաջողվեց ներմուծել վնաս�
 #, c-format
 msgid "1 photo/video failed to import because it was corrupt:\n"
 msgid_plural "%d photos/videos failed to import because they were corrupt:\n"
-msgstr[0] "%d լուսանկար/տեսանյութ չհաջողվեց ներմուծել վնասված լինելու պատճառով՝\n"
+msgstr[0] ""
+"%d լուսանկար/տեսանյութ չհաջողվեց ներմուծել վնասված լինելու պատճառով՝\n"
 
 #: src/Dialogs/Dialogs.vala:463
 #, c-format
@@ -1597,11 +1606,11 @@ msgstr "Պատ_ճենել լուսանկարները"
 msgid "_Import in Place"
 msgstr "_Ներմուծել տեղում"
 
-#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:638
 msgid "Remove From Library"
 msgstr "Հեռացնել գրադարանից"
 
-#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:638
 msgid "Removing Photo From Library"
 msgid_plural "Removing Photos From Library"
 msgstr[0] "Լուսանկարների հեռացում գրադարանից"
@@ -1695,7 +1704,7 @@ msgid "Add"
 msgstr "Ավելացնել"
 
 #. Add close button.
-#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:444
+#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:436
 msgid "Save"
 msgstr "Պահպանել"
 
@@ -1724,7 +1733,7 @@ msgid "Add rule"
 msgstr "Ավելացնել կանոն"
 
 #: src/Dialogs/SavedSearchDialog.vala:131 src/library/LibraryWindow.vala:665
-#: src/Views/DirectPhotoPage.vala:445
+#: src/Views/DirectPhotoPage.vala:437
 msgid "Cancel"
 msgstr "Չեղարկել"
 
@@ -1834,7 +1843,8 @@ msgstr "Հակադրության ընդլայնում"
 
 #: src/editing_tools/CropTool.vala:118
 msgid "Pivot the crop rectangle between portrait and landscape orientations"
-msgstr "Եզրատման ուղղանկյունը փոխարկել դիմանկարային և լանդշաֆտային դիրքերի միջև"
+msgstr ""
+"Եզրատման ուղղանկյունը փոխարկել դիմանկարային և լանդշաֆտային դիրքերի միջև"
 
 #: src/editing_tools/CropTool.vala:232
 msgid "Unconstrained"
@@ -2010,8 +2020,8 @@ msgid ""
 "span>.\n"
 "Do you want to continue importing photos?"
 msgstr ""
-"Photos-ը կարգավորված է այնպես, որ լուսանկարները ներմուծի Ձեր անձնական պանակ"
-"։\n"
+"Photos-ը կարգավորված է այնպես, որ լուսանկարները ներմուծի Ձեր անձնական "
+"պանակ։\n"
 "Խորհուրդ ենք տալիս փոխել սա <span weight=\"bold\">Խմբագրել %s "
 "Նախապատվություններ</span> բաժնում։\n"
 "Ցանկանո՞ւմ եք շարունակել լուսանկարների ներմուծումը։"
@@ -2290,8 +2300,8 @@ msgstr "Պիտակներ"
 msgid "Photos cannot be exported to this directory."
 msgstr "Այս պանակ լուսանկարներ արտահանել հնարավոր չէ։"
 
-#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:869
-#: src/Views/CollectionPage.vala:870 src/Views/PhotosPage.vala:67
+#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:860
+#: src/Views/CollectionPage.vala:861 src/Views/PhotosPage.vala:67
 #: src/Views/RawsPage.vala:64
 msgid "No photos/videos"
 msgstr "Լուսանկարներ կամ տեսանյութեր չկան"
@@ -2313,42 +2323,37 @@ msgstr "_Մշակիչ"
 msgid "Show in Files"
 msgstr "Ցուցադրել Files-ում"
 
-#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:171
+#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:167
 #: src/Views/LibraryPhotoPage.vala:565
 msgid "Other Actions"
 msgstr "Այլ գործողություններ"
 
-#: src/Views/CollectionPage.vala:219 src/Views/DirectPhotoPage.vala:167
-#: src/Views/LibraryPhotoPage.vala:574
-msgid "Set as Wallpaper"
-msgstr "Սահմանել որպես ետնանկար"
-
-#: src/Views/CollectionPage.vala:562
+#: src/Views/CollectionPage.vala:553
 msgid "Export Photo/Video"
 msgid_plural "Export Photos/Videos"
 msgstr[0] "Արտահանել լուսանկարները/տեսանյութերը"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Rotating"
 msgstr "Պտտում"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Undoing Rotate"
 msgstr "Պտտման հետարկում"
 
-#: src/Views/CollectionPage.vala:677
+#: src/Views/CollectionPage.vala:668
 msgid "Flipping Horizontally"
 msgstr "Հորիզոնական շրջում"
 
-#: src/Views/CollectionPage.vala:678
+#: src/Views/CollectionPage.vala:669
 msgid "Undoing Flip Horizontally"
 msgstr "Հորիզոնական շրջման հետարկում"
 
-#: src/Views/CollectionPage.vala:687
+#: src/Views/CollectionPage.vala:678
 msgid "Flipping Vertically"
 msgstr "Ուղղահայաց շրջում"
 
-#: src/Views/CollectionPage.vala:688
+#: src/Views/CollectionPage.vala:679
 msgid "Undoing Flip Vertically"
 msgstr "Ուղղահայաց շրջման հետարկում"
 
@@ -2371,25 +2376,25 @@ msgstr ""
 "%s-ը չի աջակցում հետևյալ ֆայլի ձևաչափը՝\n"
 "%s։"
 
-#: src/Views/DirectPhotoPage.vala:339
+#: src/Views/DirectPhotoPage.vala:331
 msgid "_Save a Copy"
 msgstr "_Պահպանել պատճենը"
 
-#: src/Views/DirectPhotoPage.vala:342
+#: src/Views/DirectPhotoPage.vala:334
 #, c-format
 msgid "Lose changes to %s?"
 msgstr "Կորցնե՞լ %s-ի փոփոխությունները։"
 
-#: src/Views/DirectPhotoPage.vala:349
+#: src/Views/DirectPhotoPage.vala:341
 msgid "Close _without Saving"
 msgstr "Փակել _առանց պահպանելու"
 
-#: src/Views/DirectPhotoPage.vala:389
+#: src/Views/DirectPhotoPage.vala:381
 #, c-format
 msgid "Error while saving to %s: %s"
 msgstr "%s-ում պահպանելիս սխալ առաջացավ՝ %s"
 
-#: src/Views/DirectPhotoPage.vala:419 src/Views/DirectPhotoPage.vala:441
+#: src/Views/DirectPhotoPage.vala:411 src/Views/DirectPhotoPage.vala:433
 msgid "Save As"
 msgstr "Պահպանել որպես"
 
@@ -2629,7 +2634,8 @@ msgstr "Լուսանկարների/տեսանյութերի հեռացում տ�
 #, c-format
 msgid "Unable to delete %d photo/video from the camera due to errors."
 msgid_plural "Unable to delete %d photos/videos from the camera due to errors."
-msgstr[0] "Սխալների պատճառով չհաջողվեց ջնջել %d լուսանկար/տեսանյութ տեսախցիկից։"
+msgstr[0] ""
+"Սխալների պատճառով չհաջողվեց ջնջել %d լուսանկար/տեսանյութ տեսախցիկից։"
 
 #: src/Views/ImportQueuePage.vala:21
 msgid "Importing…"
@@ -2656,7 +2662,7 @@ msgstr "Ներմուծվել է %s"
 msgid "Last Import"
 msgstr "Վերջին ներմուծումը"
 
-#: src/Views/LibraryPhotoPage.vala:744
+#: src/Views/LibraryPhotoPage.vala:737
 #, c-format
 msgid "Unable to export %s: %s"
 msgstr "Չհաջողվեց արտահանել %s-ը՝ %s"
@@ -2718,6 +2724,14 @@ msgid ""
 msgstr ""
 "Photos-ը չկարողացավ նվագարկել ընտրված տեսանյութը՝\n"
 "%s"
+
+#: src/Views/Page.vala:100
+msgid "Set as Wallpaper"
+msgstr "Սահմանել որպես ետնանկար"
+
+#: src/Views/Page.vala:105
+msgid "Send via Email"
+msgstr ""
 
 #: src/Views/PhotosPage.vala:64 src/Views/RawsPage.vala:63
 msgid "Add Some Photos"

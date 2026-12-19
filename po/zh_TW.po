@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shotwell-0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-04 22:08+0000\n"
+"POT-Creation-Date: 2026-12-19 18:28+0000\n"
 "PO-Revision-Date: 2024-09-19 08:57+0000\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Chinese (Traditional) <https://l10n.elementary.io/projects/"
@@ -52,7 +52,7 @@ msgstr "無法建立暫時目錄 %s：%s"
 msgid "Unable to create data subdirectory %s: %s"
 msgstr "無法建立資料子目錄 %s：%s"
 
-#: src/AppWindow.vala:164
+#: src/AppWindow.vala:166
 #, c-format
 msgid ""
 "A fatal error occurred when accessing Photos' library. Photos cannot "
@@ -64,13 +64,19 @@ msgstr ""
 "\n"
 "%s"
 
-#: src/AppWindow.vala:333
+#: src/AppWindow.vala:335
 msgid "Undo"
 msgstr "復原"
 
-#: src/AppWindow.vala:334
+#: src/AppWindow.vala:336
 msgid "Redo"
 msgstr "取消復原"
+
+#: src/AppWindow.vala:371
+#, fuzzy
+#| msgid "Flag selected photos"
+msgid "Could not send selected photos"
+msgstr "將所選相片加上旗幟"
 
 #: src/BatchImport.vala:39
 msgid "Success"
@@ -359,7 +365,7 @@ msgstr "全部取代(_A)"
 #: src/Dialogs/ExportDialog.vala:134 src/Dialogs/ProgressDialog.vala:60
 #: src/Dialogs/TextEntryDialog.vala:74 src/editing_tools/AdjustTool.vala:130
 #: src/editing_tools/CropTool.vala:103
-#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:352
+#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:344
 msgid "_Cancel"
 msgstr "取消(_C)"
 
@@ -1159,14 +1165,14 @@ msgstr "切換顯影器(_S)"
 msgid "Export Video"
 msgstr "匯出影片"
 
-#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:564
-#: src/Views/LibraryPhotoPage.vala:724
+#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:555
+#: src/Views/LibraryPhotoPage.vala:717
 msgid "Export Photo"
 msgid_plural "Export Photos"
 msgstr[0] "匯出相片"
 
 #: src/Dialogs/Dialogs.vala:101 src/Dialogs/Dialogs.vala:616
-#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:339
+#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:331
 msgid "_Save"
 msgstr "儲存(_S)"
 
@@ -1578,11 +1584,11 @@ msgstr "複製相片(_P)"
 msgid "_Import in Place"
 msgstr "匯入位置(_I)"
 
-#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:638
 msgid "Remove From Library"
 msgstr "從珍藏館移除"
 
-#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:638
 msgid "Removing Photo From Library"
 msgid_plural "Removing Photos From Library"
 msgstr[0] "正在從珍藏館移除相片"
@@ -1676,7 +1682,7 @@ msgid "Add"
 msgstr "加入"
 
 #. Add close button.
-#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:444
+#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:436
 msgid "Save"
 msgstr "儲存"
 
@@ -1705,7 +1711,7 @@ msgid "Add rule"
 msgstr "加入規則"
 
 #: src/Dialogs/SavedSearchDialog.vala:131 src/library/LibraryWindow.vala:665
-#: src/Views/DirectPhotoPage.vala:445
+#: src/Views/DirectPhotoPage.vala:437
 msgid "Cancel"
 msgstr "取消"
 
@@ -2268,8 +2274,8 @@ msgstr "標籤"
 msgid "Photos cannot be exported to this directory."
 msgstr "無法匯出相片至此目錄。"
 
-#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:869
-#: src/Views/CollectionPage.vala:870 src/Views/PhotosPage.vala:67
+#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:860
+#: src/Views/CollectionPage.vala:861 src/Views/PhotosPage.vala:67
 #: src/Views/RawsPage.vala:64
 msgid "No photos/videos"
 msgstr "無相片/影片"
@@ -2291,42 +2297,37 @@ msgstr "顯影器(_D)"
 msgid "Show in Files"
 msgstr "在《檔案》中顯示"
 
-#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:171
+#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:167
 #: src/Views/LibraryPhotoPage.vala:565
 msgid "Other Actions"
 msgstr "其他動作"
 
-#: src/Views/CollectionPage.vala:219 src/Views/DirectPhotoPage.vala:167
-#: src/Views/LibraryPhotoPage.vala:574
-msgid "Set as Wallpaper"
-msgstr "設為桌布"
-
-#: src/Views/CollectionPage.vala:562
+#: src/Views/CollectionPage.vala:553
 msgid "Export Photo/Video"
 msgid_plural "Export Photos/Videos"
 msgstr[0] "匯出相片/影片"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Rotating"
 msgstr "正在旋轉"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Undoing Rotate"
 msgstr "正在復原旋轉"
 
-#: src/Views/CollectionPage.vala:677
+#: src/Views/CollectionPage.vala:668
 msgid "Flipping Horizontally"
 msgstr "正在水平翻轉"
 
-#: src/Views/CollectionPage.vala:678
+#: src/Views/CollectionPage.vala:669
 msgid "Undoing Flip Horizontally"
 msgstr "正在復原水平翻轉"
 
-#: src/Views/CollectionPage.vala:687
+#: src/Views/CollectionPage.vala:678
 msgid "Flipping Vertically"
 msgstr "正在垂直翻轉"
 
-#: src/Views/CollectionPage.vala:688
+#: src/Views/CollectionPage.vala:679
 msgid "Undoing Flip Vertically"
 msgstr "正在復原垂直翻轉"
 
@@ -2349,25 +2350,25 @@ msgstr ""
 "%s 不支援檔案格式\n"
 "%s。"
 
-#: src/Views/DirectPhotoPage.vala:339
+#: src/Views/DirectPhotoPage.vala:331
 msgid "_Save a Copy"
 msgstr "儲存複本(_S)"
 
-#: src/Views/DirectPhotoPage.vala:342
+#: src/Views/DirectPhotoPage.vala:334
 #, c-format
 msgid "Lose changes to %s?"
 msgstr "放棄對 %s 所作出的變更？"
 
-#: src/Views/DirectPhotoPage.vala:349
+#: src/Views/DirectPhotoPage.vala:341
 msgid "Close _without Saving"
 msgstr "關閉而不儲存(_W)"
 
-#: src/Views/DirectPhotoPage.vala:389
+#: src/Views/DirectPhotoPage.vala:381
 #, c-format
 msgid "Error while saving to %s: %s"
 msgstr "當儲存至 %s 時發生錯誤：%s"
 
-#: src/Views/DirectPhotoPage.vala:419 src/Views/DirectPhotoPage.vala:441
+#: src/Views/DirectPhotoPage.vala:411 src/Views/DirectPhotoPage.vala:433
 msgid "Save As"
 msgstr "另存新檔"
 
@@ -2633,7 +2634,7 @@ msgstr "已匯入 %s"
 msgid "Last Import"
 msgstr "上次匯入"
 
-#: src/Views/LibraryPhotoPage.vala:744
+#: src/Views/LibraryPhotoPage.vala:737
 #, c-format
 msgid "Unable to export %s: %s"
 msgstr "無法匯出 %s：%s"
@@ -2695,6 +2696,14 @@ msgid ""
 msgstr ""
 "《相片》無法播放所選的影片：\n"
 "%s"
+
+#: src/Views/Page.vala:100
+msgid "Set as Wallpaper"
+msgstr "設為桌布"
+
+#: src/Views/Page.vala:105
+msgid "Send via Email"
+msgstr ""
 
 #: src/Views/PhotosPage.vala:64 src/Views/RawsPage.vala:63
 msgid "Add Some Photos"

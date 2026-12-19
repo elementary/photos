@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shotwell-0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-04 22:08+0000\n"
+"POT-Creation-Date: 2026-12-19 18:28+0000\n"
 "PO-Revision-Date: 2026-10-19 08:17+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://l10n.elementaryos.org/projects/photos/photos/"
@@ -54,7 +54,7 @@ msgstr "Kunde inte skapa den temporära katalogen %s: %s"
 msgid "Unable to create data subdirectory %s: %s"
 msgstr "Kunde inte skapa underkatalogen för data %s: %s"
 
-#: src/AppWindow.vala:164
+#: src/AppWindow.vala:166
 #, c-format
 msgid ""
 "A fatal error occurred when accessing Photos' library. Photos cannot "
@@ -67,13 +67,19 @@ msgstr ""
 "\n"
 "%s"
 
-#: src/AppWindow.vala:333
+#: src/AppWindow.vala:335
 msgid "Undo"
 msgstr "Ångra"
 
-#: src/AppWindow.vala:334
+#: src/AppWindow.vala:336
 msgid "Redo"
 msgstr "Gör om"
+
+#: src/AppWindow.vala:371
+#, fuzzy
+#| msgid "Flag selected photos"
+msgid "Could not send selected photos"
+msgstr "Flagga markerade bilder"
 
 #: src/BatchImport.vala:39
 msgid "Success"
@@ -365,7 +371,7 @@ msgstr "Ersätt _alla"
 #: src/Dialogs/ExportDialog.vala:134 src/Dialogs/ProgressDialog.vala:60
 #: src/Dialogs/TextEntryDialog.vala:74 src/editing_tools/AdjustTool.vala:130
 #: src/editing_tools/CropTool.vala:103
-#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:352
+#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:344
 msgid "_Cancel"
 msgstr "A_vbryt"
 
@@ -1186,15 +1192,15 @@ msgstr "_Byt råbildsframkallare"
 msgid "Export Video"
 msgstr "Exportera video"
 
-#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:564
-#: src/Views/LibraryPhotoPage.vala:724
+#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:555
+#: src/Views/LibraryPhotoPage.vala:717
 msgid "Export Photo"
 msgid_plural "Export Photos"
 msgstr[0] "Exportera bild"
 msgstr[1] "Exportera bilder"
 
 #: src/Dialogs/Dialogs.vala:101 src/Dialogs/Dialogs.vala:616
-#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:339
+#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:331
 msgid "_Save"
 msgstr "_Spara"
 
@@ -1684,11 +1690,11 @@ msgstr "Ko_piera bilder"
 msgid "_Import in Place"
 msgstr "_Importera på plats"
 
-#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:638
 msgid "Remove From Library"
 msgstr "Ta bort från biblioteket"
 
-#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:638
 msgid "Removing Photo From Library"
 msgid_plural "Removing Photos From Library"
 msgstr[0] "Ta bort bild från bibliotek"
@@ -1784,7 +1790,7 @@ msgid "Add"
 msgstr "Lägg till"
 
 #. Add close button.
-#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:444
+#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:436
 msgid "Save"
 msgstr "Spara"
 
@@ -1813,7 +1819,7 @@ msgid "Add rule"
 msgstr "Lägg till regel"
 
 #: src/Dialogs/SavedSearchDialog.vala:131 src/library/LibraryWindow.vala:665
-#: src/Views/DirectPhotoPage.vala:445
+#: src/Views/DirectPhotoPage.vala:437
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -2382,8 +2388,8 @@ msgstr "Taggar"
 msgid "Photos cannot be exported to this directory."
 msgstr "Bilderna kan inte exporteras till denna mapp."
 
-#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:869
-#: src/Views/CollectionPage.vala:870 src/Views/PhotosPage.vala:67
+#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:860
+#: src/Views/CollectionPage.vala:861 src/Views/PhotosPage.vala:67
 #: src/Views/RawsPage.vala:64
 msgid "No photos/videos"
 msgstr "Inga bilder eller videor"
@@ -2405,43 +2411,38 @@ msgstr "_Råbildsframkallare"
 msgid "Show in Files"
 msgstr "Visa i Filer"
 
-#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:171
+#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:167
 #: src/Views/LibraryPhotoPage.vala:565
 msgid "Other Actions"
 msgstr "Andra åtgärder"
 
-#: src/Views/CollectionPage.vala:219 src/Views/DirectPhotoPage.vala:167
-#: src/Views/LibraryPhotoPage.vala:574
-msgid "Set as Wallpaper"
-msgstr "Ställ in som bakgrundsbild"
-
-#: src/Views/CollectionPage.vala:562
+#: src/Views/CollectionPage.vala:553
 msgid "Export Photo/Video"
 msgid_plural "Export Photos/Videos"
 msgstr[0] "Exportera bild/video"
 msgstr[1] "Exportera bilder/videor"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Rotating"
 msgstr "Roterar"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Undoing Rotate"
 msgstr "Ångrar rotation"
 
-#: src/Views/CollectionPage.vala:677
+#: src/Views/CollectionPage.vala:668
 msgid "Flipping Horizontally"
 msgstr "Vänder horisontellt"
 
-#: src/Views/CollectionPage.vala:678
+#: src/Views/CollectionPage.vala:669
 msgid "Undoing Flip Horizontally"
 msgstr "Ångrar horisontell vändning"
 
-#: src/Views/CollectionPage.vala:687
+#: src/Views/CollectionPage.vala:678
 msgid "Flipping Vertically"
 msgstr "Vänder vertikalt"
 
-#: src/Views/CollectionPage.vala:688
+#: src/Views/CollectionPage.vala:679
 msgid "Undoing Flip Vertically"
 msgstr "Ångrar vertikal vändning"
 
@@ -2464,25 +2465,25 @@ msgstr ""
 "%s saknar stöd för filformatet för\n"
 "%s."
 
-#: src/Views/DirectPhotoPage.vala:339
+#: src/Views/DirectPhotoPage.vala:331
 msgid "_Save a Copy"
 msgstr "_Spara en kopia"
 
-#: src/Views/DirectPhotoPage.vala:342
+#: src/Views/DirectPhotoPage.vala:334
 #, c-format
 msgid "Lose changes to %s?"
 msgstr "Förkasta ändringarna i %s?"
 
-#: src/Views/DirectPhotoPage.vala:349
+#: src/Views/DirectPhotoPage.vala:341
 msgid "Close _without Saving"
 msgstr "Stäng _utan att spara"
 
-#: src/Views/DirectPhotoPage.vala:389
+#: src/Views/DirectPhotoPage.vala:381
 #, c-format
 msgid "Error while saving to %s: %s"
 msgstr "Fel vid sparande till %s: %s"
 
-#: src/Views/DirectPhotoPage.vala:419 src/Views/DirectPhotoPage.vala:441
+#: src/Views/DirectPhotoPage.vala:411 src/Views/DirectPhotoPage.vala:433
 msgid "Save As"
 msgstr "Spara som"
 
@@ -2756,7 +2757,7 @@ msgstr "Importerade %s"
 msgid "Last Import"
 msgstr "Senaste import"
 
-#: src/Views/LibraryPhotoPage.vala:744
+#: src/Views/LibraryPhotoPage.vala:737
 #, c-format
 msgid "Unable to export %s: %s"
 msgstr "Kunde inte exportera %s: %s"
@@ -2818,6 +2819,14 @@ msgid ""
 msgstr ""
 "Bilder kunde inte spela upp den markerade videon:\n"
 "%s"
+
+#: src/Views/Page.vala:100
+msgid "Set as Wallpaper"
+msgstr "Ställ in som bakgrundsbild"
+
+#: src/Views/Page.vala:105
+msgid "Send via Email"
+msgstr ""
 
 #: src/Views/PhotosPage.vala:64 src/Views/RawsPage.vala:63
 msgid "Add Some Photos"

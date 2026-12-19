@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shotwell-0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-04 22:08+0000\n"
+"POT-Creation-Date: 2026-12-19 18:28+0000\n"
 "PO-Revision-Date: 2016-04-18 04:18+0000\n"
 "Last-Translator: elementary Apps team <Unknown>\n"
 "Language-Team: Malayalam (http://www.transifex.com/projects/p/shotwell/"
@@ -49,7 +49,7 @@ msgstr "%s എന്ന താത്കാലിക ഡയറക്റ്ററ�
 msgid "Unable to create data subdirectory %s: %s"
 msgstr "%s എന്ന ഡാറ്റാ ഉപഡയറക്റ്ററി സൃഷ്ടിക്കുന്നതില്‍ പിഴവ് :%s"
 
-#: src/AppWindow.vala:164
+#: src/AppWindow.vala:166
 #, fuzzy, c-format
 msgid ""
 "A fatal error occurred when accessing Photos' library. Photos cannot "
@@ -62,13 +62,19 @@ msgstr ""
 "\n"
 "%s"
 
-#: src/AppWindow.vala:333
+#: src/AppWindow.vala:335
 msgid "Undo"
 msgstr "തിരസ്കരിക്കുക"
 
-#: src/AppWindow.vala:334
+#: src/AppWindow.vala:336
 msgid "Redo"
 msgstr "വീണ്ടും  ചെയ്യുക"
+
+#: src/AppWindow.vala:371
+#, fuzzy
+#| msgid "Flag selected photos"
+msgid "Could not send selected photos"
+msgstr "തിരഞ്ഞെടുത്ത ഫോട്ടോകള്‍ മുദ്രവെക്കുക"
 
 #: src/BatchImport.vala:39
 msgid "Success"
@@ -362,7 +368,7 @@ msgstr "_എല്ലാം മാറ്റിയെഴുതുക"
 #: src/Dialogs/ExportDialog.vala:134 src/Dialogs/ProgressDialog.vala:60
 #: src/Dialogs/TextEntryDialog.vala:74 src/editing_tools/AdjustTool.vala:130
 #: src/editing_tools/CropTool.vala:103
-#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:352
+#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:344
 msgid "_Cancel"
 msgstr "_റദ്ദാക്കുക"
 
@@ -1202,8 +1208,8 @@ msgstr "_ഡെവലപ്പര്‍ മാറ്റുക"
 msgid "Export Video"
 msgstr "ചലച്ചിത്രം  കയറ്റുമതി ചെയ്യുക"
 
-#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:564
-#: src/Views/LibraryPhotoPage.vala:724
+#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:555
+#: src/Views/LibraryPhotoPage.vala:717
 #, fuzzy
 msgid "Export Photo"
 msgid_plural "Export Photos"
@@ -1211,7 +1217,7 @@ msgstr[0] "ഫോട്ടോ കയറ്റുമതി ചെയ്യുക"
 msgstr[1] "ഫോട്ടോ കയറ്റുമതി ചെയ്യുക"
 
 #: src/Dialogs/Dialogs.vala:101 src/Dialogs/Dialogs.vala:616
-#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:339
+#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:331
 msgid "_Save"
 msgstr "_സൂക്ഷിയ്ക്കുക"
 
@@ -1687,11 +1693,11 @@ msgstr "ഫോട്ടോകളുടെ പകര്‍പ്പു_കള്�
 msgid "_Import in Place"
 msgstr "_ഇനി പറയുന്ന സ്ഥലത്തേക്ക് ഇറക്കുമതി ചെയ്യുക"
 
-#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:638
 msgid "Remove From Library"
 msgstr "ലൈബ്രറിയില്‍ നിന്ന് നീക്കം  ചെയ്യുക"
 
-#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:638
 #, fuzzy
 msgid "Removing Photo From Library"
 msgid_plural "Removing Photos From Library"
@@ -1790,7 +1796,7 @@ msgid "Add"
 msgstr ""
 
 #. Add close button.
-#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:444
+#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:436
 msgid "Save"
 msgstr ""
 
@@ -1819,7 +1825,7 @@ msgid "Add rule"
 msgstr ""
 
 #: src/Dialogs/SavedSearchDialog.vala:131 src/library/LibraryWindow.vala:665
-#: src/Views/DirectPhotoPage.vala:445
+#: src/Views/DirectPhotoPage.vala:437
 msgid "Cancel"
 msgstr ""
 
@@ -2387,8 +2393,8 @@ msgstr "ടാഗുകള്‍"
 msgid "Photos cannot be exported to this directory."
 msgstr "ഈ ഡയറക്റ്ററിയിലേക്ക് ഫോട്ടോകള്‍ കയറ്റുമതി ചെയ്യാന്‍ കഴിയില്ല"
 
-#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:869
-#: src/Views/CollectionPage.vala:870 src/Views/PhotosPage.vala:67
+#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:860
+#: src/Views/CollectionPage.vala:861 src/Views/PhotosPage.vala:67
 #: src/Views/RawsPage.vala:64
 msgid "No photos/videos"
 msgstr "ഒരു ഫോട്ടോയും/വീഡിയോയും  ഇല്ല"
@@ -2411,44 +2417,39 @@ msgstr "_ഡെവെലപ്പര്‍"
 msgid "Show in Files"
 msgstr "അവതരണത്തിന്റെ തലക്കെട്ട്"
 
-#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:171
+#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:167
 #: src/Views/LibraryPhotoPage.vala:565
 msgid "Other Actions"
 msgstr ""
 
-#: src/Views/CollectionPage.vala:219 src/Views/DirectPhotoPage.vala:167
-#: src/Views/LibraryPhotoPage.vala:574
-msgid "Set as Wallpaper"
-msgstr ""
-
-#: src/Views/CollectionPage.vala:562
+#: src/Views/CollectionPage.vala:553
 #, fuzzy
 msgid "Export Photo/Video"
 msgid_plural "Export Photos/Videos"
 msgstr[0] "ഫോട്ടോ/ചലച്ചിത്രം  കയറ്റുമതി ചെയ്യുക"
 msgstr[1] "ഫോട്ടോ/ചലച്ചിത്രം  കയറ്റുമതി ചെയ്യുക"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Rotating"
 msgstr "കറക്കുക"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Undoing Rotate"
 msgstr "കറക്കല്‍ നിരാകരിക്കുക"
 
-#: src/Views/CollectionPage.vala:677
+#: src/Views/CollectionPage.vala:668
 msgid "Flipping Horizontally"
 msgstr "വിലങ്ങനെ അകമ്പുറം  മറിക്കുക"
 
-#: src/Views/CollectionPage.vala:678
+#: src/Views/CollectionPage.vala:669
 msgid "Undoing Flip Horizontally"
 msgstr "വിലങ്ങനെ അകമ്പുറം  മറിച്ചത് നിരാകരിക്കുക"
 
-#: src/Views/CollectionPage.vala:687
+#: src/Views/CollectionPage.vala:678
 msgid "Flipping Vertically"
 msgstr "കുത്തനെ അകമ്പുറം  മറിക്കുക"
 
-#: src/Views/CollectionPage.vala:688
+#: src/Views/CollectionPage.vala:679
 msgid "Undoing Flip Vertically"
 msgstr "കൂത്തനെ അകമ്പുറം  മറിച്ചത് നിരാകരിക്കുക"
 
@@ -2469,25 +2470,25 @@ msgid ""
 "%s."
 msgstr "%s %s എന്ന ഫയല്‍ഫോര്‍മാറ്റ് സപ്പോര്‍ട്ട് ചെയ്യുന്നില്ല."
 
-#: src/Views/DirectPhotoPage.vala:339
+#: src/Views/DirectPhotoPage.vala:331
 msgid "_Save a Copy"
 msgstr "_ഒരു പതിപ്പ് സൂക്ഷിച്ചുവെക്കുക"
 
-#: src/Views/DirectPhotoPage.vala:342
+#: src/Views/DirectPhotoPage.vala:334
 #, c-format
 msgid "Lose changes to %s?"
 msgstr "%s നുശേഷമുള്ള മാറ്റങ്ങള്‍ നശിപ്പിക്കട്ടെ?"
 
-#: src/Views/DirectPhotoPage.vala:349
+#: src/Views/DirectPhotoPage.vala:341
 msgid "Close _without Saving"
 msgstr "സംരക്ഷിക്കാതെ _അടക്കുക"
 
-#: src/Views/DirectPhotoPage.vala:389
+#: src/Views/DirectPhotoPage.vala:381
 #, c-format
 msgid "Error while saving to %s: %s"
 msgstr "%s ലേക്ക് സൂക്ഷിക്കുന്നതില്‍ പിഴവ് : %s"
 
-#: src/Views/DirectPhotoPage.vala:419 src/Views/DirectPhotoPage.vala:441
+#: src/Views/DirectPhotoPage.vala:411 src/Views/DirectPhotoPage.vala:433
 msgid "Save As"
 msgstr "ഇങ്ങനെ സംരക്ഷിക്കുക"
 
@@ -2778,7 +2779,7 @@ msgstr "ഇറക്കുമതി ചെയ്തു %s"
 msgid "Last Import"
 msgstr "അവസാനത്തെ ഇറക്കുമതി"
 
-#: src/Views/LibraryPhotoPage.vala:744
+#: src/Views/LibraryPhotoPage.vala:737
 #, c-format
 msgid "Unable to export %s: %s"
 msgstr "%s കയറ്റുമതി ചെയ്യാന്‍ കഴിഞ്ഞില്ല : %s"
@@ -2843,6 +2844,14 @@ msgid ""
 msgstr ""
 "തിരഞ്ഞെടുത്ത ചലച്ചിത്രം  പ്രവര്‍ത്തിപ്പിക്കാന്‍ ഷോട്ട്‌‌വെല്ലിനു കഴിഞ്ഞില്ല \n"
 "%s"
+
+#: src/Views/Page.vala:100
+msgid "Set as Wallpaper"
+msgstr ""
+
+#: src/Views/Page.vala:105
+msgid "Send via Email"
+msgstr ""
 
 #: src/Views/PhotosPage.vala:64 src/Views/RawsPage.vala:63
 msgid "Add Some Photos"

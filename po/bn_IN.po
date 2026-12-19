@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shotwell-0.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-04 22:08+0000\n"
+"POT-Creation-Date: 2026-12-19 18:28+0000\n"
 "PO-Revision-Date: 2016-04-18 04:05+0000\n"
 "Last-Translator: runa <runabh@gmail.com>\n"
 "Language-Team: Bengali (India) (http://www.transifex.com/projects/p/shotwell/"
@@ -51,7 +51,7 @@ msgstr "অস্থায়ী ডিরেক্টরি %s প্রস্ত�
 msgid "Unable to create data subdirectory %s: %s"
 msgstr "তথ্যের সাবডিরেক্টরি %s প্রস্তুত করতে ব্যর্থ: %s"
 
-#: src/AppWindow.vala:164
+#: src/AppWindow.vala:166
 #, fuzzy, c-format
 #| msgid ""
 #| "A fatal error occurred when accessing Shotwell's library.  Shotwell "
@@ -69,13 +69,19 @@ msgstr ""
 "\n"
 "%s"
 
-#: src/AppWindow.vala:333
+#: src/AppWindow.vala:335
 msgid "Undo"
 msgstr "পূর্বাবস্থা"
 
-#: src/AppWindow.vala:334
+#: src/AppWindow.vala:336
 msgid "Redo"
 msgstr ""
+
+#: src/AppWindow.vala:371
+#, fuzzy
+#| msgid "Flag selected photos"
+msgid "Could not send selected photos"
+msgstr "নির্বাচিত ফটো ফ্ল্যাগ করুন"
 
 #: src/BatchImport.vala:39
 msgid "Success"
@@ -372,7 +378,7 @@ msgstr "সমস্ত প্রতিস্থাপন করুন (_A)"
 #: src/Dialogs/ExportDialog.vala:134 src/Dialogs/ProgressDialog.vala:60
 #: src/Dialogs/TextEntryDialog.vala:74 src/editing_tools/AdjustTool.vala:130
 #: src/editing_tools/CropTool.vala:103
-#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:352
+#: src/editing_tools/StraightenTool.vala:118 src/Views/DirectPhotoPage.vala:344
 msgid "_Cancel"
 msgstr "বাতিল করুন(_C)"
 
@@ -1205,8 +1211,8 @@ msgstr "ডিভেলপর পরিবর্তন করুন (_S)"
 msgid "Export Video"
 msgstr "ভিডিও রফতানি করুন"
 
-#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:564
-#: src/Views/LibraryPhotoPage.vala:724
+#: src/Dialogs/Dialogs.vala:98 src/Views/CollectionPage.vala:555
+#: src/Views/LibraryPhotoPage.vala:717
 #, fuzzy
 #| msgid "Export Photo"
 msgid "Export Photo"
@@ -1215,7 +1221,7 @@ msgstr[0] "ছবি রপ্তানি"
 msgstr[1] "ছবি রপ্তানি"
 
 #: src/Dialogs/Dialogs.vala:101 src/Dialogs/Dialogs.vala:616
-#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:339
+#: src/Dialogs/TextEntryDialog.vala:75 src/Views/DirectPhotoPage.vala:331
 msgid "_Save"
 msgstr "সংরক্ষণ (_S)"
 
@@ -1662,11 +1668,11 @@ msgstr ""
 msgid "_Import in Place"
 msgstr ""
 
-#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:900 src/Views/LibraryPhotoPage.vala:638
 msgid "Remove From Library"
 msgstr "লাইব্রেরি থেকে সরিয়ে নিন"
 
-#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:645
+#: src/Dialogs/Dialogs.vala:901 src/Views/LibraryPhotoPage.vala:638
 #, fuzzy
 #| msgid "Removing Photo From Library"
 msgid "Removing Photo From Library"
@@ -1766,7 +1772,7 @@ msgid "Add"
 msgstr ""
 
 #. Add close button.
-#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:444
+#: src/Dialogs/SavedSearchDialog.vala:56 src/Views/DirectPhotoPage.vala:436
 msgid "Save"
 msgstr ""
 
@@ -1795,7 +1801,7 @@ msgid "Add rule"
 msgstr ""
 
 #: src/Dialogs/SavedSearchDialog.vala:131 src/library/LibraryWindow.vala:665
-#: src/Views/DirectPhotoPage.vala:445
+#: src/Views/DirectPhotoPage.vala:437
 msgid "Cancel"
 msgstr ""
 
@@ -2362,8 +2368,8 @@ msgstr "ট্যাগ"
 msgid "Photos cannot be exported to this directory."
 msgstr "এই ডিরেক্টরির মধ্যে ফটো এক্সপোর্ট করা যাবে না।"
 
-#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:869
-#: src/Views/CollectionPage.vala:870 src/Views/PhotosPage.vala:67
+#: src/Views/CheckerboardPage.vala:91 src/Views/CollectionPage.vala:860
+#: src/Views/CollectionPage.vala:861 src/Views/PhotosPage.vala:67
 #: src/Views/RawsPage.vala:64
 msgid "No photos/videos"
 msgstr "কোনো ফটো/ভিডিও উপস্থিত নেই"
@@ -2387,17 +2393,12 @@ msgstr "ডিভেলপর (_D)"
 msgid "Show in Files"
 msgstr "শিরোনাম প্রদর্শন (_i)"
 
-#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:171
+#: src/Views/CollectionPage.vala:209 src/Views/DirectPhotoPage.vala:167
 #: src/Views/LibraryPhotoPage.vala:565
 msgid "Other Actions"
 msgstr ""
 
-#: src/Views/CollectionPage.vala:219 src/Views/DirectPhotoPage.vala:167
-#: src/Views/LibraryPhotoPage.vala:574
-msgid "Set as Wallpaper"
-msgstr ""
-
-#: src/Views/CollectionPage.vala:562
+#: src/Views/CollectionPage.vala:553
 #, fuzzy
 #| msgid "Export Photo/Video"
 msgid "Export Photo/Video"
@@ -2405,27 +2406,27 @@ msgid_plural "Export Photos/Videos"
 msgstr[0] "ছবি/ভিডিও রপ্তানি"
 msgstr[1] "ছবি/ভিডিও রপ্তানি"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Rotating"
 msgstr "ঘোরানো"
 
-#: src/Views/CollectionPage.vala:658 src/Views/CollectionPage.vala:668
+#: src/Views/CollectionPage.vala:649 src/Views/CollectionPage.vala:659
 msgid "Undoing Rotate"
 msgstr "আবর্তন  বাতিল করছে"
 
-#: src/Views/CollectionPage.vala:677
+#: src/Views/CollectionPage.vala:668
 msgid "Flipping Horizontally"
 msgstr "অনুভূমিকভাবে ওলটাচ্ছে"
 
-#: src/Views/CollectionPage.vala:678
+#: src/Views/CollectionPage.vala:669
 msgid "Undoing Flip Horizontally"
 msgstr "অনুভূমিকভাবে ওলটান বাতিল করছে"
 
-#: src/Views/CollectionPage.vala:687
+#: src/Views/CollectionPage.vala:678
 msgid "Flipping Vertically"
 msgstr "উলম্বভাবে ওলটাচ্ছে"
 
-#: src/Views/CollectionPage.vala:688
+#: src/Views/CollectionPage.vala:679
 msgid "Undoing Flip Vertically"
 msgstr "উলম্বভাবে ওলটান বাতিল করছে"
 
@@ -2448,25 +2449,25 @@ msgstr ""
 "%s দ্বারা নিম্নলিখিত ফাইল বিন্যাস সমর্থন করা হয় না\n"
 "%s।"
 
-#: src/Views/DirectPhotoPage.vala:339
+#: src/Views/DirectPhotoPage.vala:331
 msgid "_Save a Copy"
 msgstr "একটি প্রতিলিপি সংরক্ষণ করুন (_S)"
 
-#: src/Views/DirectPhotoPage.vala:342
+#: src/Views/DirectPhotoPage.vala:334
 #, c-format
 msgid "Lose changes to %s?"
 msgstr "%s-র পরিবর্তনগুলি সরিয়ে নেওয়া হবে কি?"
 
-#: src/Views/DirectPhotoPage.vala:349
+#: src/Views/DirectPhotoPage.vala:341
 msgid "Close _without Saving"
 msgstr "সংরক্ষণ না করে বন্ধ করুন (_w)"
 
-#: src/Views/DirectPhotoPage.vala:389
+#: src/Views/DirectPhotoPage.vala:381
 #, c-format
 msgid "Error while saving to %s: %s"
 msgstr "%s-এ সংরক্ষণ করতে ত্রুটি: %s"
 
-#: src/Views/DirectPhotoPage.vala:419 src/Views/DirectPhotoPage.vala:441
+#: src/Views/DirectPhotoPage.vala:411 src/Views/DirectPhotoPage.vala:433
 msgid "Save As"
 msgstr "নতুন রূপে সংরক্ষণ"
 
@@ -2743,7 +2744,7 @@ msgstr "%s ইম্পোর্ট করা হয়েছে"
 msgid "Last Import"
 msgstr "সর্বশেষ ইম্পোর্ট"
 
-#: src/Views/LibraryPhotoPage.vala:744
+#: src/Views/LibraryPhotoPage.vala:737
 #, c-format
 msgid "Unable to export %s: %s"
 msgstr "%s এক্সপোর্ট করতে ব্যর্থ: %s"
@@ -2804,6 +2805,14 @@ msgstr ""
 msgid ""
 "Photos was unable to play the selected video:\n"
 "%s"
+msgstr ""
+
+#: src/Views/Page.vala:100
+msgid "Set as Wallpaper"
+msgstr ""
+
+#: src/Views/Page.vala:105
+msgid "Send via Email"
 msgstr ""
 
 #: src/Views/PhotosPage.vala:64 src/Views/RawsPage.vala:63
