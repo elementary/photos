@@ -136,10 +136,10 @@ public abstract class Page : Gtk.ScrolledWindow {
             var source = sources.get (i);
             if (source != null) {
                 var file = ((Photo) source).get_file ();
-                var file_info = file.query_info ("standard::size", FileQueryInfoFlags.NONE);
-                total_size += file_info.get_size ();
-
                 if (file != null) {
+                    var file_info = file.query_info ("standard::size", FileQueryInfoFlags.NONE);
+                    total_size += file_info.get_size ();
+
                     source_uris[i] = file.get_path ();
                 }
             }
