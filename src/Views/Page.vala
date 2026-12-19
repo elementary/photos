@@ -123,47 +123,47 @@ public abstract class Page : Gtk.ScrolledWindow {
 
         var sources = get_view ().get_selected_sources_of_type (typeof (Photo));
 
-        // Selected sources contains some photos
-        if (sources != null) {
-            if (sources.size == 1) {
-                var source = sources.get (0);
-                if (source != null) {
-                    var file = ((Photo) source).get_file ();
-                    if (file != null) {
-                        wallpaper_menuitem.action_target = new Variant.string (file.get_uri ());
-                        wallpaper_menuitem.sensitive = true;
-                    }
+        // Selected sources contain no photos
+        if (sources == null) {
+            return;
+        }
+
+        if (sources.size == 1) {
+            var source = sources.get (0);
+            if (source != null) {
+                var file = ((Photo) source).get_file ();
+                if (file != null) {
+                    wallpaper_menuitem.action_target = new Variant.string (file.get_uri ());
+                    wallpaper_menuitem.sensitive = true;
                 }
-            }
-
-            string[] source_uris = new string[sources.size];
-            int64 total_bytes = 0;
-            for (int i = 0; i < sources.size; i++) {
-                var source = sources.get (i);
-                if (source != null) {
-                    var file = ((Photo) source).get_file ();
-                    if (file != null) {
-                        string path = file.get_path ();
-
-                        try {
-                            var file_info = file.query_info ("standard::size", FileQueryInfoFlags.NONE);
-                            total_bytes += file_info.get_size ();
-
-                            source_uris[i] = path;
-                        } catch (Error e) {
-                            warning ("Failed to query file info at '%s': %s", path, e.message);
-                        }
-                    }
-                }
-            }
-
-            if (total_bytes > 0 && total_bytes < MAX_EMAIL_ATTACH_BYTES) {
-                email_menuitem.action_target = new Variant.strv (source_uris);
-                email_menuitem.sensitive = true;
             }
         }
 
-        menu.show_all ();
+        string[] source_uris = new string[sources.size];
+        int64 total_bytes = 0;
+        for (int i = 0; i < sources.size; i++) {
+            var source = sources.get (i);
+            if (source != null) {
+                var file = ((Photo) source).get_file ();
+                if (file != null) {
+                    string path = file.get_path ();
+
+                    try {
+                        var file_info = file.query_info ("standard::size", FileQueryInfoFlags.NONE);
+                        total_bytes += file_info.get_size ();
+
+                        source_uris[i] = path;
+                    } catch (Error e) {
+                        warning ("Failed to query file info at '%s': %s", path, e.message);
+                    }
+                }
+            }
+        }
+
+        if (total_bytes > 0 && total_bytes < MAX_EMAIL_ATTACH_BYTES) {
+            email_menuitem.action_target = new Variant.strv (source_uris);
+            email_menuitem.sensitive = true;
+        }
     }
 
     protected void populate_contractor_menu (Gtk.Menu menu) {
