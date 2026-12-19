@@ -114,6 +114,43 @@ public abstract class Page : Gtk.ScrolledWindow {
 #endif
     }
 
+    protected void populate_contractor_menu (Gtk.Menu menu) {
+        File[] files = {};
+        Gee.List<Granite.Services.Contract> contracts = null;
+        try {
+            var selected = get_view ().get_selected_sources ();
+            foreach (var item in selected) {
+                if (item is MediaSource) {
+                    files += ((MediaSource)item).get_file ();
+                }
+            }
+
+            contracts = Granite.Services.ContractorProxy.get_contracts_for_files (files);
+        } catch (Error e) {
+            warning (e.message);
+        }
+        // Remove old contracts
+        contractor_menu_items.foreach ((item) => {
+            // Contractor items only added here below so cannot be null
+            item.destroy ();
+        });
+
+        //and replace it with menu_item from contractor
+        for (int i = 0; i < contracts.size; i++) {
+            var contract = contracts.get (i);
+            Gtk.MenuItem menu_item;
+
+            var sources = view.get_selected_sources (); // Maybe empty list?
+            if (sources.size > 0) {
+                menu_item = new ContractMenuItem (contract, sources);
+                menu.append (menu_item);
+                contractor_menu_items.append (menu_item);
+            }
+        }
+
+        menu.show_all ();
+    }
+
     protected void populate_portal_menu_items (Gtk.Menu menu) {
         wallpaper_menuitem.action_target = new Variant.string ("");
         wallpaper_menuitem.sensitive = false;
@@ -164,43 +201,6 @@ public abstract class Page : Gtk.ScrolledWindow {
             email_menuitem.action_target = new Variant.strv (source_uris);
             email_menuitem.sensitive = true;
         }
-    }
-
-    protected void populate_contractor_menu (Gtk.Menu menu) {
-        File[] files = {};
-        Gee.List<Granite.Services.Contract> contracts = null;
-        try {
-            var selected = get_view ().get_selected_sources ();
-            foreach (var item in selected) {
-                if (item is MediaSource) {
-                    files += ((MediaSource)item).get_file ();
-                }
-            }
-
-            contracts = Granite.Services.ContractorProxy.get_contracts_for_files (files);
-        } catch (Error e) {
-            warning (e.message);
-        }
-        // Remove old contracts
-        contractor_menu_items.foreach ((item) => {
-            // Contractor items only added here below so cannot be null
-            item.destroy ();
-        });
-
-        //and replace it with menu_item from contractor
-        for (int i = 0; i < contracts.size; i++) {
-            var contract = contracts.get (i);
-            Gtk.MenuItem menu_item;
-
-            var sources = view.get_selected_sources (); // Maybe empty list?
-            if (sources.size > 0) {
-                menu_item = new ContractMenuItem (contract, sources);
-                menu.append (menu_item);
-                contractor_menu_items.append (menu_item);
-            }
-        }
-
-        menu.show_all ();
     }
 
     // This is called by the page

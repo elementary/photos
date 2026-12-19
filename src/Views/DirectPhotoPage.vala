@@ -182,8 +182,8 @@ public class DirectPhotoPage : EditingHostPage {
             context_menu.show_all ();
         }
 
-        populate_portal_menu_items (contractor_menu);
         populate_contractor_menu (contractor_menu);
+        populate_portal_menu_items (contractor_menu);
         popup_context_menu (context_menu, event);
 
         return true;

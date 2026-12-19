@@ -604,8 +604,8 @@ public class LibraryPhotoPage : EditingHostPage {
             item_context_menu.show_all ();
         }
 
-        populate_portal_menu_items (contractor_submenu);
         populate_contractor_menu (contractor_submenu);
+        populate_portal_menu_items (contractor_submenu);
         return item_context_menu;
     }
 
