@@ -19,6 +19,7 @@
 
 public abstract class Page : Gtk.ScrolledWindow {
     private const int CONSIDER_CONFIGURE_HALTED_MSEC = 400;
+    private const int64 MAX_EMAIL_ATTACH_BYTES = 10 * 1024 * 1024; // typical email limit
 
     protected Gtk.ActionBar? toolbar = null;
     protected Gtk.Button? show_sidebar_button = null;
@@ -48,6 +49,9 @@ public abstract class Page : Gtk.ScrolledWindow {
     private GLib.List<Gtk.Widget> contractor_menu_items;
     protected Gtk.Box header_box;
     protected GLib.Settings ui_settings;
+
+    protected Gtk.MenuItem wallpaper_menuitem;
+    protected Gtk.MenuItem email_menuitem;
 
     public bool in_view { get; private set; default = false; }
     public string page_name { get; construct set; }
@@ -92,6 +96,16 @@ public abstract class Page : Gtk.ScrolledWindow {
 
         contractor_menu_items = new GLib.List<Gtk.Widget> ();
         realize.connect (attach_view_signals);
+
+        wallpaper_menuitem = new Gtk.MenuItem.with_label (_("Set as Wallpaper")) {
+            action_name = AppWindow.ACTION_PREFIX + AppWindow.ACTION_SET_WALLPAPER,
+            action_target = new Variant.string ("")
+        };
+
+        email_menuitem = new Gtk.MenuItem.with_label (_("Send via Email")) {
+            action_name = AppWindow.ACTION_PREFIX + AppWindow.ACTION_SEND_EMAIL,
+            action_target = new Variant.strv ({""})
+        };
     }
 
     ~Page () {
@@ -135,6 +149,58 @@ public abstract class Page : Gtk.ScrolledWindow {
         }
 
         menu.show_all ();
+    }
+
+    protected void populate_portal_menu_items () {
+        wallpaper_menuitem.action_target = new Variant.string ("");
+        wallpaper_menuitem.sensitive = false;
+
+        email_menuitem.action_target = new Variant.strv ({""});
+        email_menuitem.sensitive = false;
+
+        var sources = get_view ().get_selected_sources_of_type (typeof (Photo));
+
+        if (sources == null) {
+            // Selected sources contain no photos
+            return;
+        }
+
+        if (sources.size == 1) {
+            var source = sources.get (0);
+            if (source != null) {
+                var file = ((Photo) source).get_file ();
+                if (file != null) {
+                    wallpaper_menuitem.action_target = new Variant.string (file.get_uri ());
+                    wallpaper_menuitem.sensitive = true;
+                }
+            }
+        }
+
+        string[] source_uris = {};
+        int64 total_bytes = 0;
+        for (int i = 0; i < sources.size; i++) {
+            var source = sources.get (i);
+            if (source != null) {
+                var file = ((Photo) source).get_file ();
+                if (file != null) {
+                    string path = file.get_path ();
+
+                    try {
+                        var file_info = file.query_info ("standard::size", FileQueryInfoFlags.NONE);
+                        total_bytes += file_info.get_size ();
+
+                        source_uris += path;
+                    } catch (Error e) {
+                        warning ("Failed to query file info at '%s': %s", path, e.message);
+                    }
+                }
+            }
+        }
+
+        if (total_bytes > 0 && total_bytes < MAX_EMAIL_ATTACH_BYTES) {
+            email_menuitem.action_target = new Variant.strv (source_uris);
+            email_menuitem.sensitive = true;
+        }
     }
 
     // This is called by the page
