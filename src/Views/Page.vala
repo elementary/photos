@@ -154,8 +154,7 @@ public abstract class Page : Gtk.ScrolledWindow {
             email_menuitem.set_sensitive (false);
         }
 
-        if (menu.get_children ().index (wallpaper_menuitem) == -1)
-        {
+        if (menu.get_children ().index (wallpaper_menuitem) == -1) {
             menu.add (wallpaper_menuitem);
             menu.add (email_menuitem);
         }
