@@ -567,6 +567,8 @@ public class LibraryPhotoPage : EditingHostPage {
             contractor_menu_item.set_submenu (contractor_submenu);
             contractor_submenu.add (print_menu_item);
             contractor_submenu.add (export_menu_item);
+            contractor_submenu.add (wallpaper_menuitem);
+            contractor_submenu.add (email_menuitem);
 
             var remove_menu_item = new Gtk.MenuItem.with_mnemonic (Resources.REMOVE_FROM_LIBRARY_MENU);
             var remove_action = get_action ("RemoveFromLibrary");

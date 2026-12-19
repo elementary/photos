@@ -167,6 +167,8 @@ public class DirectPhotoPage : EditingHostPage {
                 var contractor_menu_item = new Gtk.MenuItem.with_mnemonic (_("Other Actions"));
                 contractor_menu = new Gtk.Menu ();
                 contractor_menu.add (print_menu_item);
+                contractor_menu.add (wallpaper_menuitem);
+                contractor_menu.add (email_menuitem);
                 contractor_menu_item.set_submenu (contractor_menu);
 
                 context_menu.add (new Gtk.SeparatorMenuItem ());

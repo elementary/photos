@@ -163,14 +163,6 @@ public abstract class Page : Gtk.ScrolledWindow {
             }
         }
 
-        if (menu.get_children ().index (wallpaper_menuitem) == -1) {
-            menu.append (wallpaper_menuitem);
-        }
-
-        if (menu.get_children ().index (email_menuitem) == -1) {
-            menu.append (email_menuitem);
-        }
-
         menu.show_all ();
     }
 
