@@ -160,8 +160,8 @@ public abstract class Page : Gtk.ScrolledWindow {
 
         var sources = get_view ().get_selected_sources_of_type (typeof (Photo));
 
-        // Selected sources contain no photos
         if (sources == null) {
+            // Selected sources contain no photos
             return;
         }
 
