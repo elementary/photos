@@ -115,48 +115,52 @@ public abstract class Page : Gtk.ScrolledWindow {
     }
 
     protected void populate_portal_menu_items (Gtk.Menu menu) {
-        var sources = get_view ().get_selected_sources_of_type (typeof (Photo));
-
         wallpaper_menuitem.action_target = new Variant.string ("");
         wallpaper_menuitem.sensitive = false;
-        if (sources.size == 1) {
-            var source = sources.get (0);
-            if (source != null) {
-                var file = ((Photo) source).get_file ();
-                if (file != null) {
-                    wallpaper_menuitem.action_target = new Variant.string (file.get_uri ());
-                    wallpaper_menuitem.sensitive = true;
-                }
-            }
-        }
 
-        string[] source_uris = new string[sources.size];
-        int64 total_size = 0;
-        for (int i = 0; i < sources.size; i++) {
-            var source = sources.get (i);
-            if (source != null) {
-                var file = ((Photo) source).get_file ();
-                if (file != null) {
-                    string path = file.get_path ();
+        email_menuitem.action_target = new Variant.strv ({""});
+        email_menuitem.sensitive = false;
 
-                    try {
-                        var file_info = file.query_info ("standard::size", FileQueryInfoFlags.NONE);
-                        total_size += file_info.get_size ();
+        var sources = get_view ().get_selected_sources_of_type (typeof (Photo));
 
-                        source_uris[i] = path;
-                    } catch (Error e) {
-                        warning ("Failed to query file info at '%s': %s", path, e.message);
+        // Selected sources contains some photos
+        if (sources != null) {
+            if (sources.size == 1) {
+                var source = sources.get (0);
+                if (source != null) {
+                    var file = ((Photo) source).get_file ();
+                    if (file != null) {
+                        wallpaper_menuitem.action_target = new Variant.string (file.get_uri ());
+                        wallpaper_menuitem.sensitive = true;
                     }
                 }
             }
-        }
 
-        if (source_uris.length > 0 && total_size < MAX_EMAIL_ATTACH_SIZE) {
-            email_menuitem.action_target = new Variant.strv (source_uris);
-            email_menuitem.sensitive = true;
-        } else {
-            email_menuitem.action_target = new Variant.strv ({""});
-            email_menuitem.sensitive = false;
+            string[] source_uris = new string[sources.size];
+            int64 total_size = 0;
+            for (int i = 0; i < sources.size; i++) {
+                var source = sources.get (i);
+                if (source != null) {
+                    var file = ((Photo) source).get_file ();
+                    if (file != null) {
+                        string path = file.get_path ();
+
+                        try {
+                            var file_info = file.query_info ("standard::size", FileQueryInfoFlags.NONE);
+                            total_size += file_info.get_size ();
+
+                            source_uris[i] = path;
+                        } catch (Error e) {
+                            warning ("Failed to query file info at '%s': %s", path, e.message);
+                        }
+                    }
+                }
+            }
+
+            if (source_uris.length > 0 && total_size < MAX_EMAIL_ATTACH_SIZE) {
+                email_menuitem.action_target = new Variant.strv (source_uris);
+                email_menuitem.sensitive = true;
+            }
         }
 
         if (menu.get_children ().index (wallpaper_menuitem) == -1) {
