@@ -157,7 +157,7 @@ public abstract class Page : Gtk.ScrolledWindow {
                 }
             }
 
-            if (source_uris.length > 0 && total_bytes < MAX_EMAIL_ATTACH_BYTES) {
+            if (total_bytes > 0 && total_bytes < MAX_EMAIL_ATTACH_BYTES) {
                 email_menuitem.action_target = new Variant.strv (source_uris);
                 email_menuitem.sensitive = true;
             }
