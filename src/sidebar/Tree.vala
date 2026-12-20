@@ -62,8 +62,8 @@ public class Sidebar.Tree : Gtk.TreeView {
         TOOLTIP,
         WRAPPER,
         ICON,
-        CLOSED_PIXBUF,
-        OPEN_PIXBUF,
+        CLOSED_ICON,
+        OPEN_ICON,
         PIXBUF_VISIBLE,
         N_COLUMNS
     }
@@ -72,9 +72,9 @@ public class Sidebar.Tree : Gtk.TreeView {
             typeof (string),            // NAME
             typeof (string? ),          // TOOLTIP
             typeof (EntryWrapper),      // WRAPPER
-            typeof (GLib.Icon?),      // PIXBUF
-            typeof (Gdk.Pixbuf? ),      // CLOSED_PIXBUF
-            typeof (Gdk.Pixbuf? ),      // OPEN_PIXBUF
+            typeof (GLib.Icon?),        // ICON
+            typeof (GLib.Icon?),        // CLOSED_ICON
+            typeof (GLib.Icon?),        // OPEN_ICON
             typeof (bool)               // PIXBUF_VISIBLE
                                                     );
 
@@ -82,7 +82,6 @@ public class Sidebar.Tree : Gtk.TreeView {
     private Gtk.CellRendererText text_renderer;
     private unowned ExternalDropHandler drop_handler;
     private Gtk.Entry? text_entry = null;
-    private Gee.HashMap<string, Gdk.Pixbuf> icon_cache = new Gee.HashMap<string, Gdk.Pixbuf> ();
     private Gee.HashMap<Sidebar.Entry, EntryWrapper> entry_map =
         new Gee.HashMap<Sidebar.Entry, EntryWrapper> ();
     private Gee.HashMap<Sidebar.Branch, int> branches = new Gee.HashMap<Sidebar.Branch, int> ();
@@ -114,13 +113,30 @@ public class Sidebar.Tree : Gtk.TreeView {
 
         Gtk.TreeViewColumn text_column = new Gtk.TreeViewColumn ();
         text_column.set_sizing (Gtk.TreeViewColumnSizing.FIXED);
+        text_column.spacing = 6;
         Gtk.CellRendererPixbuf icon_renderer = new Gtk.CellRendererPixbuf ();
+        icon_renderer.stock_size = Gtk.IconSize.MENU;
+        icon_renderer.yalign = 0.5f;
+        icon_renderer.ypad = 6;
         text_column.pack_start (icon_renderer, false);
-        text_column.add_attribute (icon_renderer, "gicon", Columns.ICON);
-        text_column.add_attribute (icon_renderer, "pixbuf_expander_closed", Columns.CLOSED_PIXBUF);
-        text_column.add_attribute (icon_renderer, "pixbuf_expander_open", Columns.OPEN_PIXBUF);
         text_column.add_attribute (icon_renderer, "visible", Columns.PIXBUF_VISIBLE);
+        text_column.set_cell_data_func (icon_renderer, (cell_layout, cell, model, iter) => {
+            var pixbuf_cell = (Gtk.CellRendererPixbuf) cell;
+            Gtk.TreePath? path = model.get_path (iter);
+            GLib.Icon? icon = null;
+            if (path != null && is_row_expanded (path)) {
+                model.get (iter, Columns.OPEN_ICON, out icon);
+            } else {
+                model.get (iter, Columns.CLOSED_ICON, out icon);
+            }
+            if (icon == null) {
+                model.get (iter, Columns.ICON, out icon);
+            }
+            pixbuf_cell.gicon = icon;
+        });
         text_renderer = new Gtk.CellRendererText ();
+        text_renderer.yalign = 0.5f;
+        text_renderer.ypad = 6;
         text_renderer.editing_canceled.connect (on_editing_canceled);
         text_renderer.editing_started.connect (on_editing_started);
         text_renderer.ellipsize = Pango.EllipsizeMode.END;
@@ -720,8 +736,8 @@ public class Sidebar.Tree : Gtk.TreeView {
         EntryWrapper? wrapper = get_wrapper (entry);
         assert (wrapper != null);
 
-        store.set (wrapper.get_iter (), Columns.OPEN_PIXBUF, fetch_icon_pixbuf (open));
-        store.set (wrapper.get_iter (), Columns.CLOSED_PIXBUF, fetch_icon_pixbuf (closed));
+        store.set (wrapper.get_iter (), Columns.OPEN_ICON, open);
+        store.set (wrapper.get_iter (), Columns.CLOSED_ICON, closed);
         store.set (wrapper.get_iter (), Columns.PIXBUF_VISIBLE, !is_category_header (wrapper));
     }
 
@@ -730,37 +746,6 @@ public class Sidebar.Tree : Gtk.TreeView {
         assert (wrapper != null);
 
         store.set (wrapper.get_iter (), Columns.NAME, guarded_markup_escape_text (name));
-    }
-
-    private Gdk.Pixbuf? fetch_icon_pixbuf (GLib.Icon? gicon) {
-        if (gicon == null)
-            return null;
-
-        try {
-            Gdk.Pixbuf? icon = icon_cache.get (gicon.to_string ());
-            if (icon != null)
-                return icon;
-
-            // Using Gtk.IconLookupFlags.GENERIC_FALLBACK gives a runtime error warning in the terminal
-            Gtk.IconInfo? info = icon_theme.lookup_by_gicon_for_scale (
-                gicon, 16, get_scale_factor (), Gtk.IconLookupFlags.FORCE_SIZE
-            );
-
-            if (info == null)
-                return null;
-
-            icon = info.load_icon ();
-            if (icon == null)
-                return null;
-
-            icon_cache.set (gicon.to_string (), icon);
-
-            return icon;
-        } catch (Error err) {
-            warning ("Unable to load icon %s: %s", gicon.to_string (), err.message);
-
-            return null;
-        }
     }
 
     private void load_entry_icons (Gtk.TreeIter iter) {
@@ -785,8 +770,8 @@ public class Sidebar.Tree : Gtk.TreeView {
             closed = icon;
 
         store.set (iter, Columns.ICON, icon);
-        store.set (iter, Columns.OPEN_PIXBUF, fetch_icon_pixbuf (open));
-        store.set (iter, Columns.CLOSED_PIXBUF, fetch_icon_pixbuf (closed));
+        store.set (iter, Columns.OPEN_ICON, open);
+        store.set (iter, Columns.CLOSED_ICON, closed);
         store.set (wrapper.get_iter (), Columns.PIXBUF_VISIBLE, !is_category_header (wrapper));
     }
 
