@@ -18,8 +18,6 @@
 * Boston, MA 02110-1301 USA
 */
 
-using Spit;
-
 private class StripesEffectDescriptor : ShotwellTransitionDescriptor {
     public StripesEffectDescriptor (GLib.File resource_directory) {
         base (resource_directory);
@@ -33,12 +31,12 @@ private class StripesEffectDescriptor : ShotwellTransitionDescriptor {
         return _ ("Stripes");
     }
 
-    public override Transitions.Effect create (HostInterface host) {
+    public override Spit.Transitions.Effect create (Spit.HostInterface host) {
         return new StripesEffect ();
     }
 }
 
-private class StripesEffect : Object, Transitions.Effect {
+private class StripesEffect : Object, Spit.Transitions.Effect {
     private const int DESIRED_FPS = 25;
     private const int MIN_FPS = 10;
     private const int STRIPE_HEIGHT = 100;
@@ -52,7 +50,7 @@ private class StripesEffect : Object, Transitions.Effect {
         min_fps = StripesEffect.MIN_FPS;
     }
 
-    public void start (Transitions.Visuals visuals, Transitions.Motion motion) {
+    public void start (Spit.Transitions.Visuals visuals, Spit.Transitions.Motion motion) {
         stripe_count = visuals.to_pos.height / STRIPE_HEIGHT + 1;
     }
 
@@ -60,7 +58,7 @@ private class StripesEffect : Object, Transitions.Effect {
         return true;
     }
 
-    public void paint (Transitions.Visuals visuals, Transitions.Motion motion, Cairo.Context ctx,
+    public void paint (Spit.Transitions.Visuals visuals, Spit.Transitions.Motion motion, Cairo.Context ctx,
                        int width, int height, int frame_number) {
         double alpha = motion.get_alpha (frame_number);
         if (visuals.from_pixbuf != null) {
@@ -88,7 +86,7 @@ private class StripesEffect : Object, Transitions.Effect {
         }
     }
 
-    public void advance (Transitions.Visuals visuals, Transitions.Motion motion, int frame_number) {
+    public void advance (Spit.Transitions.Visuals visuals, Spit.Transitions.Motion motion, int frame_number) {
     }
 
     public void cancel () {

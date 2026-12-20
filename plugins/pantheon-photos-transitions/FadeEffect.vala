@@ -18,8 +18,6 @@
 * Boston, MA 02110-1301 USA
 */
 
-using Spit;
-
 private class FadeEffectDescriptor : ShotwellTransitionDescriptor {
     public FadeEffectDescriptor (GLib.File resource_directory) {
         base (resource_directory);
@@ -33,12 +31,12 @@ private class FadeEffectDescriptor : ShotwellTransitionDescriptor {
         return _ ("Fade");
     }
 
-    public override Transitions.Effect create (Spit.HostInterface host) {
+    public override Spit.Transitions.Effect create (Spit.HostInterface host) {
         return new FadeEffect ();
     }
 }
 
-private class FadeEffect : Object, Transitions.Effect {
+private class FadeEffect : Object, Spit.Transitions.Effect {
     private const int DESIRED_FPS = 30;
     private const int MIN_FPS = 20;
 
@@ -50,14 +48,14 @@ private class FadeEffect : Object, Transitions.Effect {
         min_fps = FadeEffect.MIN_FPS;
     }
 
-    public void start (Transitions.Visuals visuals, Transitions.Motion motion) {
+    public void start (Spit.Transitions.Visuals visuals, Spit.Transitions.Motion motion) {
     }
 
     public bool needs_clear_background () {
         return true;
     }
 
-    public void paint (Transitions.Visuals visuals, Transitions.Motion motion, Cairo.Context ctx,
+    public void paint (Spit.Transitions.Visuals visuals, Spit.Transitions.Motion motion, Cairo.Context ctx,
                        int width, int height, int frame_number) {
         double alpha = motion.get_alpha (frame_number);
 
@@ -74,7 +72,7 @@ private class FadeEffect : Object, Transitions.Effect {
         }
     }
 
-    public void advance (Transitions.Visuals visuals, Transitions.Motion motion, int frame_number) {
+    public void advance (Spit.Transitions.Visuals visuals, Spit.Transitions.Motion motion, int frame_number) {
     }
 
     public void cancel () {
