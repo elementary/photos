@@ -18,8 +18,6 @@
 * Boston, MA 02110-1301 USA
 */
 
-using Spit;
-
 private class CircleEffectDescriptor : ShotwellTransitionDescriptor {
     public CircleEffectDescriptor (GLib.File resource_directory) {
         base (resource_directory);
@@ -33,12 +31,12 @@ private class CircleEffectDescriptor : ShotwellTransitionDescriptor {
         return _ ("Circle");
     }
 
-    public override Transitions.Effect create (HostInterface host) {
+    public override Spit.Transitions.Effect create (Spit.HostInterface host) {
         return new CircleEffect ();
     }
 }
 
-private class CircleEffect : Object, Transitions.Effect {
+private class CircleEffect : Object, Spit.Transitions.Effect {
     private const int DESIRED_FPS = 25;
     private const int MIN_FPS = 15;
 
@@ -50,14 +48,14 @@ private class CircleEffect : Object, Transitions.Effect {
         min_fps = CircleEffect.MIN_FPS;
     }
 
-    public void start (Transitions.Visuals visuals, Transitions.Motion motion) {
+    public void start (Spit.Transitions.Visuals visuals, Spit.Transitions.Motion motion) {
     }
 
     public bool needs_clear_background () {
         return true;
     }
 
-    public void paint (Transitions.Visuals visuals, Transitions.Motion motion, Cairo.Context ctx,
+    public void paint (Spit.Transitions.Visuals visuals, Spit.Transitions.Motion motion, Cairo.Context ctx,
                        int width, int height, int frame_number) {
         double alpha = motion.get_alpha (frame_number);
         int radius = (int) (alpha * Math.fmax (width, height));
@@ -76,7 +74,7 @@ private class CircleEffect : Object, Transitions.Effect {
         }
     }
 
-    public void advance (Transitions.Visuals visuals, Transitions.Motion motion, int frame_number) {
+    public void advance (Spit.Transitions.Visuals visuals, Spit.Transitions.Motion motion, int frame_number) {
     }
 
     public void cancel () {
