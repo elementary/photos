@@ -32,16 +32,18 @@ public class Photos.Collection : GLib.Object {
         return _collection;
     }
 
-    public void load_pictures_folder (GLib.ListStore list_store) {
+    public async void load_full_collection (GLib.ListStore list_store) {
         try {
             var stmt = connection.query_statement (load_pictures_folder_query);
             stmt.bind_string ("name", "DSC");
 
-            int i = 0;
             var cursor = stmt.execute ();
 
-            while (cursor.next () && i <= 1 && list_store != null) {
+            while (cursor.next () && list_store != null) {
                 list_store.append (new PhotoObject(cursor.get_string (0)));
+
+                Idle.add (load_full_collection.callback);
+                yield;
             }
 
             cursor.close ();
@@ -61,5 +63,4 @@ public class Photos.Collection : GLib.Object {
     public void on_tracker_update () {
 
     }
-
 }
