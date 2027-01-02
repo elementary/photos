@@ -1,14 +1,20 @@
-sources = [
-    'Application.vala',
-    'MainWindow.vala',
-    'PhotoObject.vala',
-    'Views/GridPane.vala'
+photos_deps = [
+    adw_dep,
+    granite_dep,
+    gtk_dep,
+    photos_core_dep
 ]
 
 executable(
     meson.project_name(),
-    sources,
+    'Application.vala',
+    'MainWindow.vala',
+
+    'Views/GridPane.vala',
+
     config_file,
-    dependencies: dependencies,
+    dependencies: [
+        photos_deps,
+    ],
     install: true
 )

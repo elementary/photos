@@ -6,13 +6,6 @@
 public class Photos.MainWindow : Gtk.ApplicationWindow {
     private Gtk.Paned paned;
     private GLib.ListStore photo_list_store;
-    private Tracker.Sparql.Connection tracker_connection;
-
-    ~MainWindow () {
-        if (tracker_connection != null) {
-            tracker_connection.close ();
-        }
-    }
 
     construct {
         var start_window_controls = new Gtk.WindowControls (Gtk.PackType.START);
@@ -33,19 +26,19 @@ public class Photos.MainWindow : Gtk.ApplicationWindow {
             child = collection_listbox
         };
 
-        var collection_pane = new Adw.ToolbarView () {
+        var view_select_pane = new Adw.ToolbarView () {
             content = scrolled
         };
-        collection_pane.add_css_class (Granite.STYLE_CLASS_SIDEBAR);
-        collection_pane.add_top_bar (collections_header);
+        view_select_pane.add_css_class (Granite.STYLE_CLASS_SIDEBAR);
+        view_select_pane.add_top_bar (collections_header);
 
         photo_list_store = new GLib.ListStore (typeof (PhotoObject));
 
-        var grid_pane = new Photos.GridPane (photo_list_store);
+        var grid_pane = new Photos.Views.GridPane (photo_list_store);
 
-        // Build the paned window
+        // Build the paned windowr
         paned = new Gtk.Paned (HORIZONTAL) {
-            start_child = collection_pane,
+            start_child = view_select_pane,
             end_child = grid_pane
         };
 
@@ -60,19 +53,6 @@ public class Photos.MainWindow : Gtk.ApplicationWindow {
         var settings = new Settings ("io.elementary.photos");
         settings.bind ("pane-position", paned, "position", SettingsBindFlags.DEFAULT);
 
-        try {
-            tracker_connection = Tracker.Sparql.Connection.bus_new ("org.freedesktop.Tracker3.Miner.Files", null);
-            string query = "SELECT ?path { GRAPH tracker:Pictures { ?photoObj a nmm:Photo ; nie:isStoredAs ?path . FILTER(contains(?path, 'Pictures')) }}";
-            var stmt = tracker_connection.query_statement (query);
-            stmt.bind_string ("name", "DSC");
-
-            int i = 0;
-            var cursor = stmt.execute ();
-            while (cursor.next () && i <= 1) {
-                photo_list_store.append (new PhotoObject(cursor.get_string (0)));
-            }
-        } catch (Error error) {
-            critical ("Tracker Error (%s): %s", error.domain.to_string (), error.message);
-        }
+        Collection.get_default ().load_pictures_folder (photo_list_store);
     }
 }

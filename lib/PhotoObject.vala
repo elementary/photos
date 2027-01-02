@@ -4,9 +4,11 @@
  */
 
 public class Photos.PhotoObject : Object {
-    public string path { get; private set; }
+    public string path { get; construct; }
 
     public PhotoObject (string path) {
-        this.path = path;
+        Object(
+            path: path
+        );
     }
 }

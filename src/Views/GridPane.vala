@@ -3,13 +3,17 @@
  * SPDX-FileCopyrightText: 2026 elementary, Inc. (https://elementary.io)
  */
 
-public class Photos.GridPane : Gtk.Box {
+public class Photos.Views.GridPane : Granite.Box {
     private Gtk.Stack stack;
 
     public GLib.ListModel list_model { get; construct; }
 
     public GridPane (GLib.ListModel list_model) {
-        Object (list_model: list_model, orientation: Gtk.Orientation.VERTICAL);
+        Object (
+            list_model: list_model,
+            orientation: Gtk.Orientation.VERTICAL,
+            child_spacing: Spacing.SINGLE
+        );
     }
 
     construct {

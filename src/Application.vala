@@ -24,7 +24,7 @@ public class Photos.Application : Gtk.Application {
 
     construct {
         GLib.Intl.setlocale (LocaleCategory.ALL, "");
-        GLib.Intl.bindtextdomain (Constants.GETTEXT_PACKAGE, Constants.LOCALEDIR);
+        GLib.Intl.bindtextdomain (Constants.GETTEXT_PACKAGE, Constants.LOCALE_DIR);
         GLib.Intl.bind_textdomain_codeset (Constants.GETTEXT_PACKAGE, "UTF-8");
         GLib.Intl.textdomain (Constants.GETTEXT_PACKAGE);
     }
@@ -58,6 +58,7 @@ public class Photos.Application : Gtk.Application {
         });
     }
 
+    // App started without specific files (the default)
     protected override void activate () {
         if (active_window != null) {
             active_window.present ();
@@ -95,6 +96,9 @@ public class Photos.Application : Gtk.Application {
         settings.bind ("window-maximized", main_window, "maximized", SettingsBindFlags.SET);
     }
 
+    // Handle opening files in preview mode
+    // protected override void open (File[] files, string hint)
+
     private void action_set_wallpaper () {
         // Use Portal to set user wallpaper
     }
@@ -104,6 +108,11 @@ public class Photos.Application : Gtk.Application {
     }
 
     public static int main (string[] args) {
-        return new Photos.Application ().run (args);
+        Environment.set_application_name (Constants.APP_NAME);
+        Environment.set_prgname (Constants.APP_NAME);
+
+        var application = new Photos.Application ();
+
+        return application.run (args);
     }
 }
